@@ -44,3 +44,6 @@ error*.txt
 marketing/
 ROADMAP.md
 linkbuilding.md
+
+# Original phone photos (large, with EXIF/GPS) - web copies live in public/images/
+public/images/phone/

@@ -222,6 +222,7 @@ const categories = [
             <p class="intro-author-name">Hej, jeg er Aldin</p>
             <p class="intro-author-txt">Jeg har fisket, siden jeg var 5–6 år og fangede skaller og aborrer med min far i Gudenåen. I dag fisker jeg mest efter havørred med flue, og jeg startede Ude og Fiske i 2019 for at hjælpe nye lystfiskere i gang.</p>
             <a href="/om-mig/" class="intro-author-link">Læs mere om mig →</a>
+            <a href="https://www.youtube.com/@udeogfiske" class="intro-author-link intro-author-yt" target="_blank" rel="noopener">Se mine videoer på YouTube →</a>
           </div>
         </div>
       </div>
@@ -849,6 +850,10 @@ const categories = [
   .intro-author-txt { font-size: 0.9375rem; color: #4b5563; line-height: 1.65; margin-bottom: 0.5rem; }
   .intro-author-link { font-size: 0.9375rem; font-weight: 600; color: #0d4a5e; text-decoration: underline; text-underline-offset: 3px; }
   .intro-author-link:hover { color: #c47d0a; }
+  .intro-author-yt { margin-left: 1.25rem; }
+  @media (max-width: 480px) {
+    .intro-author-yt { display: inline-block; margin: 0.4rem 0 0; }
+  }
 
   .intro-stats {
     display: grid;

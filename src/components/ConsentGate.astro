@@ -1,0 +1,60 @@
+---
+// Consent gate driven by Google's consent message (AdSense → Privacy & messaging, a Google-certified TCF CMP).
+// Replaces our own cookie banner (2026-12-07), so visitors only see one consent pop-up.
+//
+// Gating non-essential scripts works as before:
+//   <script type="text/plain" data-consent="statistics">…</script>
+//   <script type="text/plain" data-consent="marketing" src="…"></script>
+// Both categories run once the visitor has consented in Google's message to
+// "Opbevare og/eller tilgå oplysninger på en enhed" (TCF purpose 1).
+// Re-open Google's message anywhere with:  window.uofCookies.open()
+---
+
+<script is:inline>
+  (function () {
+    var activated = false;
+
+    // Swap an inert text/plain script for a real one so the browser runs it.
+    function activate(category) {
+      var tags = document.querySelectorAll('script[type="text/plain"][data-consent="' + category + '"]');
+      Array.prototype.forEach.call(tags, function (old) {
+        var s = document.createElement("script");
+        Array.prototype.forEach.call(old.attributes, function (attr) {
+          if (attr.name === "type" || attr.name === "data-consent") return;
+          s.setAttribute(attr.name, attr.value);
+        });
+        if (!old.src) s.textContent = old.textContent;
+        old.parentNode.replaceChild(s, old);
+      });
+    }
+
+    function onConsent(data, ok) {
+      if (!ok || !data || activated) return;
+      if (data.eventStatus !== "tcloaded" && data.eventStatus !== "useractioncomplete") return;
+      var consented = data.gdprApplies === false ||
+        !!(data.purpose && data.purpose.consents && data.purpose.consents[1]);
+      if (!consented) return;
+      activated = true;
+      activate("statistics");
+      activate("marketing");
+    }
+
+    // Google's script (loaded with AdSense) provides __tcfapi; wait up to 20 s for it.
+    var tries = 0;
+    (function waitForCmp() {
+      if (typeof window.__tcfapi === "function") window.__tcfapi("addEventListener", 2, onConsent);
+      else if (tries++ < 200) setTimeout(waitForCmp, 100);
+    })();
+
+    // Footer / cookiepolitik "Cookieindstillinger" buttons re-open Google's message.
+    window.uofCookies = {
+      open: function () {
+        window.googlefc = window.googlefc || {};
+        window.googlefc.callbackQueue = window.googlefc.callbackQueue || [];
+        window.googlefc.callbackQueue.push({
+          CONSENT_DATA_READY: function () { window.googlefc.showRevocationMessage(); },
+        });
+      },
+    };
+  })();
+</script>

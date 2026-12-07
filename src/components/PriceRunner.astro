@@ -64,7 +64,7 @@ const widgetSrc = `https://api.pricerunner.com/publisher-widgets/dk/category.js?
   </div>
 </section>
 
-<!-- Gated behind marketing consent (see CookieConsent.astro). Loads only after the visitor accepts marketing cookies. -->
+<!-- Gated behind marketing consent (see ConsentGate.astro). Loads only after the visitor consents in Google's consent message. -->
 <script is:inline type="text/plain" data-consent="marketing" async src={widgetSrc}></script>
 
 <style>

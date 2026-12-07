@@ -1,7 +1,7 @@
 ---
 import MainLayout from '../../layouts/MainLayout.astro';
 
-const lastUpdated = "13. oktober 2026";
+const lastUpdated = "7. december 2026";
 ---
 
 <MainLayout
@@ -36,7 +36,7 @@ const lastUpdated = "13. oktober 2026";
         <p>En cookie er en lille tekstfil, som gemmes i din browser, når du besøger en hjemmeside. Cookies bruges blandt andet til at få siden til at fungere, til at huske dine valg og til at lave statistik over, hvordan siden bliver brugt. Nogle cookies sættes af os (førsteparts-cookies), mens andre sættes af tredjeparter, fx tjenester til prissammenligning.</p>
 
         <h2>Dit samtykke</h2>
-        <p>Første gang du besøger Ude og Fiske, beder vi om dit samtykke til cookies, der ikke er strengt nødvendige. Du kan vælge at <strong>acceptere alle</strong>, <strong>afvise alle</strong> eller selv <strong>tilpasse</strong>, hvilke kategorier du vil tillade. Nødvendige cookies kræver ikke samtykke, da siden ikke fungerer uden dem.</p>
+        <p>Første gang du besøger Ude og Fiske, beder vi om dit samtykke til cookies, der ikke er strengt nødvendige. Det sker i én samtykkebesked fra Google, som vi bruger, fordi siden viser annoncer via Google AdSense. Du kan <strong>give samtykke</strong>, <strong>afvise</strong> eller under <strong>Administrer muligheder</strong> selv vælge, hvad du vil tillade. Statistik og prissammenligning bliver kun slået til, hvis du giver samtykke til at gemme og tilgå oplysninger på din enhed. Nødvendige cookies kræver ikke samtykke, da siden ikke fungerer uden dem.</p>
         <p>Du kan til enhver tid ændre eller trække dit samtykke tilbage ved at klikke på <button type="button" class="cp-link-btn" onclick="window.uofCookies&&window.uofCookies.open()">Cookieindstillinger</button> — knappen findes også nederst på alle sider i sidefoden.</p>
 
         <h2>Hvilke cookies bruger vi?</h2>
@@ -50,10 +50,10 @@ const lastUpdated = "13. oktober 2026";
             </thead>
             <tbody>
               <tr>
-                <td data-label="Navn">uof-consent</td>
-                <td data-label="Formål">Husker dit valg af cookieindstillinger</td>
-                <td data-label="Type">Førstepart (local storage)</td>
-                <td data-label="Varighed">Indtil du rydder browseren</td>
+                <td data-label="Navn">FCCDCF, FCNEC</td>
+                <td data-label="Formål">Husker dit svar i Googles samtykkebesked</td>
+                <td data-label="Type">Førstepart (sat af Google)</td>
+                <td data-label="Varighed">Op til 13 måneder</td>
               </tr>
             </tbody>
           </table>
@@ -64,6 +64,9 @@ const lastUpdated = "13. oktober 2026";
 
         <h3>Marketing</h3>
         <p>Bruges til prissammenligning og relevante grej-anbefalinger via tredjeparter som <strong>PriceRunner</strong>. Disse cookies sættes kun, hvis du giver samtykke til marketing. Når du klikker videre til en webshop via et affiliate-link, kan der desuden blive sat cookies hos den pågældende shop — det er omfattet af deres egen cookiepolitik.</p>
+
+        <h3>Annoncer</h3>
+        <p>Siden viser annoncer via <strong>Google AdSense</strong>. Hvis du giver samtykke, kan Google og Googles annoncepartnere bruge cookies til at vise annoncer, der passer til dig, og til at måle annoncerne. Uden samtykke kan der stadig blive vist annoncer, men de er ikke tilpasset dig. Du kan se den fulde liste over partnere og ændre dine valg i samtykkebeskeden.</p>
 
         <h2>Sådan sletter du cookies</h2>
         <p>Du kan altid slette eller blokere cookies i din browsers indstillinger. Vær opmærksom på, at siden måske ikke fungerer optimalt, hvis du blokerer nødvendige cookies. Vejledning til de mest brugte browsere finder du hos browserudbyderen (Chrome, Safari, Firefox og Edge).</p>

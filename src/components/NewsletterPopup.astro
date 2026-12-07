@@ -90,8 +90,9 @@ const enabled = FORM_ACTION !== '' || import.meta.env.DEV;
         } catch (e) {}
       }
       function cookieBannerOpen() {
-        var cc = document.getElementById('cc-root');
-        return !!cc && !cc.hidden;
+        // Google's consent message (AdSense Privacy & messaging); removed from the page once answered.
+        var cc = document.querySelector('.fc-consent-root');
+        return !!cc && cc.offsetParent !== null;
       }
       function open(manual) {
         if (!manual && (shown || snoozed() || cookieBannerOpen())) return;

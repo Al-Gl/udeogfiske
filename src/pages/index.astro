@@ -53,8 +53,8 @@ const categories = [
 ---
 
 <MainLayout
-  title="Ude og Fiske – Inspiration til din fisketur"
-  description="Din guide til fiskeri i Danmark. Find fiskeguides, udstyrsanbefalinger, fiskepladser og ekspert tips til din næste fisketur."
+  title="Fiskeri for begyndere og alle andre | Ude og Fiske"
+  description="Fiskeri for begyndere og erfarne lystfiskere: guides til fisketegn, begyndersæt, put & take, kystfiskeri og havørred, med konkrete pladser i hele Danmark."
   canonical="https://udeogfiske.dk/"
 >
 
@@ -72,8 +72,8 @@ const categories = [
         Komplette guides til kystfiskeri, fluefiskeri og put &amp; take — skrevet af en fisker, ikke en marketingafdeling. Konkrete pladser, ærligt grej og teknik der virker i danske farvande.
       </p>
       <div class="hero-actions">
-        <a href="/fiskeguide/" class="btn-primary">Udforsk guider</a>
-        <a href="/fiskepladser/" class="btn-ghost">Find fiskepladser</a>
+        <a href="#start-her" class="btn-primary">Ny til fiskeri? Start her</a>
+        <a href="/fiskeguide/" class="btn-ghost">Udforsk guider</a>
       </div>
     </div>
     <div class="hero-wave" aria-hidden="true">
@@ -86,17 +86,39 @@ const categories = [
   <!-- ═══════════════════════════════════════════
        WELCOME — short intro just below hero
   ═══════════════════════════════════════════ -->
-  <section class="sec sec-welcome">
+  <section class="sec sec-welcome" id="start-her">
     <div class="ctn">
       <div class="welcome">
         <span class="welcome-mark" aria-hidden="true"></span>
-        <p class="welcome-lead">
-          Fiskeri har siden tidernes morgen været en aktivitet mennesket har gjort brug af — først for at skaffe mad på bordet, i dag som en af Danmarks mest udbredte fritidsaktiviteter.
-        </p>
-        <p class="welcome-body">
-          På Ude og Fiske finder du guides til alt fra havørred på kysten til regnbueørred i put &amp; take-søen — med konkrete pladser, ærlige grej-anbefalinger og teknik der virker i danske farvande. Hele siden er gratis, og du behøver ikke oprette en bruger for at læse.
-        </p>
+        <h2 class="start-title">Er du begynder? Start her</h2>
+        <p class="start-sub">Tre trin til din første fisk. Du behøver hverken dyrt grej eller erfaring.</p>
       </div>
+      <ol class="start-steps">
+        <li>
+          <a href="/fiskeguide/fisketegn/" class="start-step">
+            <span class="start-num">1</span>
+            <strong class="start-step-t">Løs fisketegn</strong>
+            <span class="start-step-d">Skal du fiske ved kysten, kræver det fisketegn, hvis du er mellem 18 år og folkepensionsalderen. I en put &amp; take sø skal du ikke bruge det.</span>
+          </a>
+        </li>
+        <li>
+          <a href="/fiskeudstyr/tilbehor/fiskesaet-for-begyndere/" class="start-step">
+            <span class="start-num">2</span>
+            <strong class="start-step-t">Find et begyndersæt</strong>
+            <span class="start-step-d">Et færdigt sæt med stang, hjul og line er nemmest. Op til 1.500 kr. er rigeligt til at komme godt i gang.</span>
+          </a>
+        </li>
+        <li>
+          <a href="/fiskeguide/put-take-fiskeri/" class="start-step">
+            <span class="start-num">3</span>
+            <strong class="start-step-t">Tag til en put &amp; take sø</strong>
+            <span class="start-step-d">Det nemmeste sted at fange din første fisk: søen er fyldt med regnbueørreder, og du betaler bare for et fiskekort.</span>
+          </a>
+        </li>
+      </ol>
+      <p class="start-more">
+        <a href="/fiskeguide/hvordan-fisker-man/">Læs din første fisketur trin for trin →</a>
+      </p>
     </div>
   </section>
 
@@ -194,6 +216,14 @@ const categories = [
         <p class="intro-p">
           Alle guides er skrevet med udgangspunkt i reel erfaring fra danske farvande, ikke oversatte versioner af amerikanske artikler. Når en guide nævner en specifik plads eller et specifikt blink, er det fordi jeg selv har fisket der eller brugt det. Sider er gratis, opdateres jævnligt, og du behøver ikke oprette en bruger for at læse dem.
         </p>
+        <div class="intro-author">
+          <img src="/images/aldin_glavas.png" alt="Aldin Glavas med en havørred" width="88" height="88" loading="lazy" />
+          <div>
+            <p class="intro-author-name">Hej, jeg er Aldin</p>
+            <p class="intro-author-txt">Jeg har fisket, siden jeg var 5–6 år og fangede skaller og aborrer med min far i Gudenåen. I dag fisker jeg mest efter havørred med flue, og jeg startede Ude og Fiske i 2019 for at hjælpe nye lystfiskere i gang.</p>
+            <a href="/om-mig/" class="intro-author-link">Læs mere om mig →</a>
+          </div>
+        </div>
       </div>
       <div class="intro-stats">
         <div class="istat">
@@ -386,6 +416,7 @@ const categories = [
 
   .btn-primary {
     display: inline-flex;
+    text-decoration: none;
     align-items: center;
     background: #c47d0a;
     color: #fff;
@@ -417,6 +448,7 @@ const categories = [
 
   .btn-ghost {
     display: inline-flex;
+    text-decoration: none;
     align-items: center;
     border: 1.5px solid rgba(255, 255, 255, 0.35);
     color: rgba(255, 255, 255, 0.9);
@@ -476,21 +508,82 @@ const categories = [
     margin: 0 auto 1.75rem;
   }
 
-  .welcome-lead {
-    font-size: clamp(1.125rem, 2vw, 1.375rem);
-    font-weight: 400;
-    color: #1f2937;
-    letter-spacing: -0.015em;
-    line-height: 1.55;
-    margin-bottom: 1.125rem;
+  /* "Er du begynder? Start her" — three steps + link to the first-trip guide */
+  .start-title {
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    font-weight: 700;
+    color: #111827;
+    letter-spacing: -0.025em;
+    line-height: 1.2;
+    margin-bottom: 0.5rem;
   }
 
-  .welcome-body {
+  .start-sub {
     font-size: 1rem;
     color: #6b7280;
-    line-height: 1.75;
-    max-width: 640px;
+    line-height: 1.7;
+    margin: 0 auto 2.25rem;
+  }
+
+  .start-steps {
+    list-style: none;
     margin: 0 auto;
+    padding: 0;
+    max-width: 1000px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+  }
+
+  .start-steps li { display: flex; }
+
+  .start-step {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    text-decoration: none;
+    padding: 1.4rem 1.4rem 1.5rem;
+    background: #f8fafc;
+    border: 1px solid #e5e7eb;
+    border-radius: 14px;
+    color: inherit;
+    transition: border-color 0.15s, transform 0.15s, box-shadow 0.15s;
+  }
+
+  .start-step:hover {
+    border-color: #0d4a5e;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px -14px rgba(13, 74, 94, 0.35);
+  }
+
+  .start-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: #0d4a5e;
+    color: #fff;
+    font-size: 0.9375rem;
+    font-weight: 700;
+  }
+
+  .start-step-t { font-size: 1.0625rem; color: #111827; }
+  .start-step-d { font-size: 0.9375rem; color: #4b5563; line-height: 1.6; }
+
+  .start-more { text-align: center; margin-top: 1.75rem; }
+  .start-more a {
+    color: #0d4a5e;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .start-more a:hover { color: #c47d0a; }
+
+  @media (max-width: 760px) {
+    .start-steps { grid-template-columns: 1fr; }
   }
 
   /* ── Card grid ── */
@@ -732,6 +825,30 @@ const categories = [
   }
 
   .intro-p:last-child { margin-bottom: 0; }
+
+  /* Who writes the site — photo + short bio */
+  .intro-author {
+    display: flex;
+    align-items: flex-start;
+    gap: 1.1rem;
+    margin-top: 1.75rem;
+    padding: 1.25rem;
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 14px;
+  }
+  .intro-author img {
+    flex-shrink: 0;
+    width: 88px;
+    height: 88px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #e6f1f5;
+  }
+  .intro-author-name { font-size: 1.0625rem; font-weight: 700; color: #111827; margin-bottom: 0.3rem; }
+  .intro-author-txt { font-size: 0.9375rem; color: #4b5563; line-height: 1.65; margin-bottom: 0.5rem; }
+  .intro-author-link { font-size: 0.9375rem; font-weight: 600; color: #0d4a5e; text-decoration: underline; text-underline-offset: 3px; }
+  .intro-author-link:hover { color: #c47d0a; }
 
   .intro-stats {
     display: grid;

@@ -185,6 +185,10 @@ if (itemList && itemList.length > 0) {
 if (extraSchema && extraSchema.length > 0) graph.push(...extraSchema);
 
 const jsonLd = { "@context": "https://schema.org", "@graph": graph };
+// Visible article date (same source as the JSON-LD dates, so they always match)
+const shownDate = pageType === 'article' && articleData ? (articleData.dateModified ?? articleData.datePublished) : null;
+const shownDateLabel = articleData?.dateModified ? 'Opdateret' : 'Udgivet';
+const shownDateText = shownDate ? new Date(shownDate).toLocaleDateString('da-DK', { day: 'numeric', month: 'long', year: 'numeric' }) : null;
 ---
 
 <!doctype html>
@@ -518,6 +522,14 @@ const jsonLd = { "@context": "https://schema.org", "@graph": graph };
       @media (max-width: 420px) {
         .sf-grid { grid-template-columns: 1fr; }
       }
+      /* Visible article date: rendered first in <main>, shown right under the page hero */
+      main.has-date { display: flex; flex-direction: column; }
+      main.has-date > :global(.pg-hero) { order: -2; }
+      main.has-date > .page-date { order: -1; }
+      .page-date { margin: 0; border-bottom: 1px solid #e5e7eb; background: #fff; font-size: 0.8125rem; color: var(--muted); }
+      .page-date span { display: block; max-width: 1040px; margin: 0 auto; padding: 0.625rem 1.5rem; }
+      .page-date a { color: var(--p); text-decoration: none; }
+      .page-date a:hover { text-decoration: underline; }
     </style>
   </head>
 
@@ -555,7 +567,8 @@ const jsonLd = { "@context": "https://schema.org", "@graph": graph };
       </div>
     </header>}
 
-    <main id="indhold">
+    <main id="indhold" class={shownDate ? 'has-date' : undefined}>
+      {shownDate && <p class="page-date"><span>{shownDateLabel} <time datetime={shownDate}>{shownDateText}</time> · Af <a href="/om-mig/">Aldin Glavas</a></span></p>}
       <slot />
     </main>
 

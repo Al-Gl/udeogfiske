@@ -4,6 +4,12 @@ import AuthorProfile from '../../../../components/AuthorProfile.astro';
 import DidYouKnow from '../../../../components/DidYouKnow.astro';
 import TipBox from '../../../../components/TipBox.astro';
 import StatHighlight from '../../../../components/StatHighlight.astro';
+import { getProduct } from '../../../../lib/feed';
+
+// Mat + scale linked in the intro. Fail the build if either leaves the feed.
+const mat = getProduct('505710');   // Westin Pro Measure Mat M
+const scale = getProduct('82139');  // Hurricane Digital Vægt 40kg
+if (!mat || !scale) throw new Error('Konditionsfaktor: målemåtte (505710) or vægt (82139) missing from fiskegrej feed');
 
 const faqs = [
   {
@@ -12,11 +18,11 @@ const faqs = [
   },
   {
     question: "Hvordan beregner jeg konditionstal med Fultons Formel?",
-    answer: "Brug formlen K = (W × 100) / L³, hvor W er vægten i gram og L er totallængden i centimeter. Eksempel: en havørred på 1500 g og 55 cm = (1500 × 100) / 55³ = 0,90 — altså i den lave ende af normal kondition.",
+    answer: "Brug formlen K = (W × 100) / L³, hvor W er vægten i gram og L er totallængden i centimeter. Eksempel: en havørred på 1500 g og 55 cm = (1500 × 100) / 55³ = 0,90 — altså lav kondition.",
   },
   {
     question: "Hvad er en god konditionsfaktor for havørred?",
-    answer: "0,95-1,05 er normal/middel kondition. 1,05-1,2 er god kondition (typiske efterårsfisk før gydning). Over 1,2 er top kondition. Under 0,8 er kritisk lav og indikerer alvorlig underernæring.",
+    answer: "0,95-1,05 er normal/middel kondition. 1,05-1,2 er god kondition (typiske efterårsfisk før gydning). Over 1,2 er top kondition. 0,8-0,95 er lav kondition, og under 0,8 er kritisk lav og indikerer alvorlig underernæring.",
   },
   {
     question: "Hvorfor falder konditionstallet om vinteren?",
@@ -74,6 +80,7 @@ const about = [
       </nav>
       <h1 class="pg-title">Konditionsfaktor – Havørred</h1>
       <p class="pg-sub">Fultons Formel forklaret — sådan vurderer du om en havørred er sund og velnæret. Komplet guide til beregning, fortolkning og sæsonvariation.</p>
+      <a href="#beregn" class="pg-jump">Beregn din havørreds kondition ↓</a>
     </div>
   </section>
 
@@ -87,7 +94,7 @@ const about = [
       </div>
 
       <article class="article">
-        <p>Er du interesseret i havørreder og deres sundhedstilstand? Har du nogensinde undret dig over, hvordan man vurderer, om en havørred er sund og i god form? Så er du kommet til det rette sted. I denne omfattende guide dykker vi ned i Fultons Formel, som er den mest anvendte metode til beregning af konditionstal for havørreder og andre fiskearter. Vi gennemgår alt, hvad du behøver at vide – fra grundlæggende principper til praktisk anvendelse.</p>
+        <p>Her er beregneren jeg selv bruger. Alt du skal have med er en <a href={mat.url} target="_blank" rel="sponsored noopener">målemåtte</a> og en <a href={scale.url} target="_blank" rel="sponsored noopener">lille digital vægt</a> — så tager det 30 sekunder, før fisken kan genudsættes.</p>
       </article>
 
       <AuthorProfile
@@ -95,8 +102,8 @@ const about = [
       />
 
       <article class="article">
-        <h2>Beregn din havørreds konditionstal</h2>
-        <p>Indtast vægt og længde nedenfor, så beregner vi konditionstallet for dig med Fultons Formel: <strong>K = (W × 100) / L³</strong>. Tallet placerer din havørred i en af fire kategorier — fra dårlig til fremragende kondition.</p>
+        <h2 id="beregn">Beregn din havørreds konditionstal</h2>
+        <p>Indtast vægt og længde nedenfor, så beregner vi konditionstallet for dig med Fultons Formel: <strong>K = (W × 100) / L³</strong>. Tallet placerer din havørred i en af fem kategorier — fra kritisk lav til top kondition.</p>
       </article>
 
       <div id="fulton-calculator" class="fulton-calculator">
@@ -185,11 +192,15 @@ const about = [
                   </div>
                   <div class="fulton-rating-item" id="fulton-rating-fair">
                     <span class="fulton-rating-dot"></span>
-                    <span>0,8 - 0,99</span>
+                    <span>0,8 - 0,95</span>
+                  </div>
+                  <div class="fulton-rating-item" id="fulton-rating-middel">
+                    <span class="fulton-rating-dot"></span>
+                    <span>0,95 - 1,05</span>
                   </div>
                   <div class="fulton-rating-item" id="fulton-rating-good">
                     <span class="fulton-rating-dot"></span>
-                    <span>1 - 1,2</span>
+                    <span>1,05 - 1,2</span>
                   </div>
                   <div class="fulton-rating-item" id="fulton-rating-excellent">
                     <span class="fulton-rating-dot"></span>
@@ -226,6 +237,7 @@ const about = [
           const ratingItems = {
             poor: document.getElementById('fulton-rating-poor'),
             fair: document.getElementById('fulton-rating-fair'),
+            middel: document.getElementById('fulton-rating-middel'),
             good: document.getElementById('fulton-rating-good'),
             excellent: document.getElementById('fulton-rating-excellent'),
           };
@@ -277,43 +289,32 @@ const about = [
             const offset = circumference * (1 - progressPercent);
             gaugeProgress.style.strokeDashoffset = offset;
 
-            if (conditionFactor < 0.8) {
-              gaugeProgress.style.stroke = '#e53e3e';
-            } else if (conditionFactor < 1.0) {
-              gaugeProgress.style.stroke = '#e69b00';
-            } else if (conditionFactor < 1.2) {
-              gaugeProgress.style.stroke = '#2c9e60';
+            // Same five bands as the "Hvad betyder de forskellige konditionstal" section below.
+            const k = Number(roundedResult);
+            let band;
+            if (k < 0.8) {
+              band = { key: 'poor', label: 'Kritisk lav kondition', stroke: '#e53e3e',
+                text: 'Din havørred har en <strong>kritisk lav kondition</strong>. Fisken er alvorligt underernæret med minimale fedtreserver og svækket immunforsvar — typisk en udtjent gydefisk eller en fisk, der har haft langvarig fødemangel.' };
+            } else if (k < 0.95) {
+              band = { key: 'fair', label: 'Lav kondition', stroke: '#e69b00',
+                text: 'Din havørred har en <strong>lav kondition</strong>. Den er undervægtig, men ikke i kritisk tilstand. Det er almindeligt om foråret og for fisk, der lige har gydt — energireserverne er begrænsede, men bygges op igen, når der er føde nok.' };
+            } else if (k < 1.05) {
+              band = { key: 'middel', label: 'Middel kondition', stroke: '#8a9a2c',
+                text: 'Din havørred har en <strong>middel kondition</strong> — en normal, sund fisk med tilstrækkelige energireserver og en velproportioneret krop fra hoved til hale.' };
+            } else if (k <= 1.2) {
+              band = { key: 'good', label: 'God kondition', stroke: '#2c9e60',
+                text: 'Din havørred har en <strong>god kondition</strong>. Den har betydelige energireserver, en fyldig krop og god modstandskraft — typisk for efterårsfisk før gydning.' };
             } else {
-              gaugeProgress.style.stroke = '#0d4a5e';
+              band = { key: 'excellent', label: 'Top kondition', stroke: '#0d4a5e',
+                text: 'Din havørred har <strong>top kondition</strong>! En exceptionelt velnæret fisk med rund profil og store energireserver — klar til lange vandringer, hårde vintre og gydning.' };
             }
 
+            gaugeProgress.style.stroke = band.stroke;
             resetRatingItems();
-
-            if (conditionFactor < 0.8) {
-              ratingText.textContent = 'Dårlig kondition';
-              ratingText.className = 'fulton-trout-rating poor';
-              ratingItems.poor.classList.add('active');
-              explanationText.innerHTML =
-                'Din havørred har en <strong>dårlig kondition</strong>. Dette indikerer, at fisken er underernæret og kan have svært ved at klare sig i perioder med begrænset fødetilgængelighed. Den har sandsynligvis begrænsede fedtreserver og kan være mere modtagelig for sygdomme og parasitter.';
-            } else if (conditionFactor < 1.0) {
-              ratingText.textContent = 'Rimelig kondition';
-              ratingText.className = 'fulton-trout-rating fair';
-              ratingItems.fair.classList.add('active');
-              explanationText.innerHTML =
-                'Din havørred har en <strong>rimelig kondition</strong>. Den er ikke fuldt ud i topform, men har tilstrækkelige energireserver til at klare almindelige aktiviteter. Den har dog begrænsede reserver til at håndtere længere perioder med fødemangel eller stressede miljøforhold.';
-            } else if (conditionFactor < 1.2) {
-              ratingText.textContent = 'God kondition';
-              ratingText.className = 'fulton-trout-rating good';
-              ratingItems.good.classList.add('active');
-              explanationText.innerHTML =
-                'Din havørred har en <strong>god kondition</strong>. Den har gode energireserver og er i fin form. Fisken er sund og har god modstandskraft mod sygdomme og miljøstress. Dette indikerer, at den kommer fra et godt habitat med tilstrækkelig føde.';
-            } else {
-              ratingText.textContent = 'Fremragende kondition';
-              ratingText.className = 'fulton-trout-rating excellent';
-              ratingItems.excellent.classList.add('active');
-              explanationText.innerHTML =
-                'Din havørred har en <strong>fremragende kondition</strong>! Den har omfattende energireserver og er i optimal form. Den har høj overlevelsesrate under ugunstige forhold og høj sandsynlighed for succesfuld gydning. Dette indikerer et habitat af høj kvalitet med rigelig fødetilgængelighed.';
-            }
+            ratingText.textContent = band.label;
+            ratingText.className = 'fulton-trout-rating ' + band.key;
+            ratingItems[band.key].classList.add('active');
+            explanationText.innerHTML = band.text;
 
             resultContainer.classList.add('is-visible');
             setTimeout(() => {
@@ -333,7 +334,7 @@ const about = [
       </script>
 
       <article class="article">
-        <p>Eksempel: en havørred på 1500 g og 55 cm = (1500 × 100) / 55³ = 0,90 — det er i den lave ende af normal kondition og indikerer en fisk der enten lige har gydt eller har haft en mager periode.</p>
+        <p>Eksempel: en havørred på 1500 g og 55 cm = (1500 × 100) / 55³ = 0,90 — det er lav kondition og typisk for en fisk der enten lige har gydt eller har haft en mager periode.</p>
 
         <StatHighlight
           icon="ruler"
@@ -524,6 +525,15 @@ const about = [
     font-size: 1.0625rem; font-weight: 300; color: rgba(255,255,255,0.85);
     line-height: 1.65; max-width: 580px; text-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
   }
+
+  .pg-jump {
+    display: inline-flex; align-items: center; margin-top: 1.5rem;
+    background: #c47d0a; color: #fff; font-size: 0.9375rem; font-weight: 500;
+    padding: 0.8rem 1.75rem; border-radius: 6px; text-decoration: none;
+    transition: background 0.15s, transform 0.15s, box-shadow 0.15s;
+  }
+  .pg-jump:hover { background: #a86809; transform: translateY(-2px); box-shadow: 0 6px 20px rgba(196, 125, 10, 0.4); }
+  #beregn { scroll-margin-top: 5.5rem; }
 
   .pg-body { padding: 3.5rem 0 5rem; }
 
@@ -823,6 +833,7 @@ const about = [
   }
   .fulton-trout-rating.poor      { color: #c53030; }
   .fulton-trout-rating.fair      { color: #c47d0a; }
+  .fulton-trout-rating.middel    { color: #6b7a1f; }
   .fulton-trout-rating.good      { color: #2c9e60; }
   .fulton-trout-rating.excellent { color: #0d4a5e; }
 
@@ -849,7 +860,8 @@ const about = [
   .fulton-rating-item.active { color: #111827; font-weight: 600; }
   #fulton-rating-poor.active .fulton-rating-dot      { background: #e53e3e; box-shadow: 0 0 0 3px rgba(229, 62, 62, 0.18); }
   #fulton-rating-fair.active .fulton-rating-dot      { background: #c47d0a; box-shadow: 0 0 0 3px rgba(196, 125, 10, 0.18); }
-  #fulton-rating-good.active .fulton-rating-dot      { background: #2c9e60; box-shadow: 0 0 0 3px rgba(44, 158, 96, 0.18); }
+  #fulton-rating-middel.active .fulton-rating-dot    { background: #8a9a2c; box-shadow: 0 0 0 3px rgba(138, 154, 44, 0.18); }
+  #fulton-rating-good.active .fulton-rating-dot     { background: #2c9e60; box-shadow: 0 0 0 3px rgba(44, 158, 96, 0.18); }
   #fulton-rating-excellent.active .fulton-rating-dot { background: #0d4a5e; box-shadow: 0 0 0 3px rgba(13, 74, 94, 0.2); }
 
   .fulton-result-explanation {

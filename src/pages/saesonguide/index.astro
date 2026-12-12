@@ -1,25 +1,10 @@
 ---
 import MainLayout from '../../layouts/MainLayout.astro';
 import TodayBiting from '../../components/TodayBiting.astro';
+import { monthData } from '../../data/season-data';
 
 const monthFull = ["Januar","Februar","Marts","April","Maj","Juni","Juli","August","September","Oktober","November","December"];
 const monthShort = ["Jan","Feb","Mar","Apr","Maj","Jun","Jul","Aug","Sep","Okt","Nov","Dec"];
-
-// Same monthData as the homepage — kept in lockstep so the sæsonguide and the front-page block can't drift.
-const monthData = [
-  { season: "Vinter",  color: "#1e40af", bg: "#eff6ff", fish: ["Torsk","Regnbueørred","Aborre"],          tip: "Januar er en stille måned på vandet — men torsk og regnbueørred belønner den tålmodige fisker." },
-  { season: "Vinter",  color: "#1e40af", bg: "#eff6ff", fish: ["Torsk","Regnbueørred","Gedde"],            tip: "Februar byder på koldt vand og aktive torsk fra kysten. Gedde er på toppen i ferskvand." },
-  { season: "Forår",   color: "#2d6a4f", bg: "#f0faf4", fish: ["Havørred","Gedde","Regnbueørred"],         tip: "Marts markerer opvågningen — havørreden søger ind mod kysten og gedden er aggressiv i ferskvand." },
-  { season: "Forår",   color: "#2d6a4f", bg: "#f0faf4", fish: ["Havørred","Hornfisk","Sild"],              tip: "April er forårets højdepunkt. Havørreden er aktiv langs hele kysten, hornfisken er på vej ind og sildestimerne starter." },
-  { season: "Forår",   color: "#2d6a4f", bg: "#f0faf4", fish: ["Hornfisk","Havørred","Sild"],              tip: "Maj bringer hornfisken i store mængder og sildestimerne topper i de sydlige farvande." },
-  { season: "Sommer",  color: "#b45309", bg: "#fffbeb", fish: ["Makrel","Hornfisk","Fladfisk"],             tip: "Juni er makrelfiskerens måned. Hornfisken er fortsat aktiv og fladfisken er udbredt på sandede bunde." },
-  { season: "Sommer",  color: "#b45309", bg: "#fffbeb", fish: ["Makrel","Fladfisk","Havørred"],             tip: "Juli giver de varmeste vande — makrel og fladfisk er i topform, og havørreden søger dybere." },
-  { season: "Sommer",  color: "#b45309", bg: "#fffbeb", fish: ["Makrel","Fladfisk","Aborre"],               tip: "August er sensommerens fiskemåned med masser af makrel og aktiv aborre i ferskvand." },
-  { season: "Efterår", color: "#92400e", bg: "#fff7ed", fish: ["Havørred","Torsk","Sild"],                  tip: "September er efterårets første måned — havørreden er på vej op, torsken søger ind mod land og efterårets sildestimer ankommer." },
-  { season: "Efterår", color: "#92400e", bg: "#fff7ed", fish: ["Havørred","Torsk","Sild"],                  tip: "Oktober er en af årets bedste måneder. Havørred og torsk er i topform, og efterårssilden er i de danske farvande." },
-  { season: "Efterår", color: "#92400e", bg: "#fff7ed", fish: ["Havørred","Torsk","Regnbueørred"],          tip: "November byder på de klassiske efterårsfangster — havørred og torsk dominerer langs kysterne." },
-  { season: "Vinter",  color: "#1e40af", bg: "#eff6ff", fish: ["Torsk","Regnbueørred","Havørred"],          tip: "December er torskens måned. Regnbueørreden er aktiv i put & take-søerne og havørreden er fortsat aktiv." },
-];
 
 const speciesList = [
   { name: "Havørred",     image: "/images/havørred_card.jpeg",     href: "/guide-til-fisk/havorredfiskeri/" },
@@ -59,11 +44,11 @@ const currentMonthName = monthFull[monthIndex];
 const faq = [
   {
     question: "Hvornår er den bedste tid til at fiske i Danmark?",
-    answer: "Det afhænger af hvilken fisk du vil fange. Havørred er bedst i april–maj og oktober. Makrel og hornfisk topper i juni–august. Torsk er bedst i de kolde måneder fra oktober til marts. Brug sæsonguiden herover til at planlægge din næste tur efter den fisk du jagter."
+    answer: "Det afhænger af hvilken fisk du vil fange. Havørred er bedst i april–maj og oktober. Makrel og hornfisk topper i juni–august. Regnbueørred i put & take er den sikre vinterfisk. Torsk må i 2026 kun fiskes i Kattegat, Skagerrak og Nordsøen — den er forbudt i Bælterne, Øresund og den vestlige Østersø. Brug sæsonguiden herover til at planlægge din næste tur efter den fisk du jagter."
   },
   {
     question: "Hvilke fisk kan man fange om vinteren i Danmark?",
-    answer: "Vinteren (december–februar) er torskens måneder — særligt fra mole og båd. Regnbueørred er aktiv i put & take-søer hele året. Gedde bider stadig i ferskvand, men du skal ofte gå langsommere efter dem i kulden."
+    answer: "Om vinteren (december–februar) er regnbueørred i put & take den mest pålidelige fangst, og havørreden står i de lune fjorde. Torsk er forbudt i Bælterne, Øresund og den vestlige Østersø i 2026. Gedde bider stadig i ferskvand, men du skal ofte gå langsommere efter dem i kulden."
   },
   {
     question: "Hvornår starter havørredfiskeriet om foråret?",
@@ -126,7 +111,7 @@ const faq = [
           <div class="sg-aside-card">
             <h3 class="sg-aside-h3">Året i grove træk</h3>
             <ul class="sg-aside-list">
-              <li><span class="sg-aside-tag" style="--c: #1e40af; --b: #eff6ff;">Vinter</span> Torsk er din mest pålidelige fangst. Sænk farten.</li>
+              <li><span class="sg-aside-tag" style="--c: #1e40af; --b: #eff6ff;">Vinter</span> Regnbueørred i put &amp; take er din mest pålidelige fangst. Sænk farten.</li>
               <li><span class="sg-aside-tag" style="--c: #2d6a4f; --b: #f0faf4;">Forår</span> Havørreden vågner. Hornfisk og sildestimer følger efter.</li>
               <li><span class="sg-aside-tag" style="--c: #b45309; --b: #fffbeb;">Sommer</span> Stimerne kommer ind — makrel, fladfisk, hornfisk.</li>
               <li><span class="sg-aside-tag" style="--c: #92400e; --b: #fff7ed;">Efterår</span> Bedste tid for kystfiskeri. Havørreden er fed.</li>
@@ -207,7 +192,7 @@ const faq = [
             <span class="sg-season-tag">Vinter</span>
             <h3 class="sg-season-title">Langsommere — ikke død</h3>
           </header>
-          <p>Vinteren er ikke død — den er bare langsommere. Torsken er din mest pålidelige fangst fra mole og båd. Tag varmt tøj på, fisk omkring middagstid hvor vandet er en grad varmere, og sænk farten på dit indspoling. Hvis du har en dag hvor torsken ikke bider, så er regnbueørred i put &amp; take en garanteret backup.</p>
+          <p>Vinteren er ikke død — den er bare langsommere. Regnbueørreden i put &amp; take er din mest pålidelige fangst, og havørreden står i de lune fjorde. Torsk må kun fiskes i dele af landet i 2026 — vælg dit vand i værktøjet øverst for at se reglerne. Tag varmt tøj på, fisk omkring middagstid hvor vandet er en grad varmere, og sænk farten på dit indspoling.</p>
         </article>
         <article class="sg-season-card" style="--c: #2d6a4f; --b: #f0faf4;">
           <header>

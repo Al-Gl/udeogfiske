@@ -18,7 +18,9 @@ interface Props {
   articleData?: {
     headline: string;
     image: string;
-    datePublished: string;
+    /** Real publish date only. Leave out if unknown, never guess. */
+    datePublished?: string;
+    /** Only for pages whose facts were checked on this date (rules, lakes) */
     dateModified?: string;
   };
   faq?: { question: string; answer: string }[];
@@ -118,8 +120,8 @@ if (breadcrumbs && breadcrumbs.length > 0) {
 if (pageType === 'article' && articleData) {
   webPage.headline = articleData.headline;
   webPage.image = absUrl(articleData.image);
-  webPage.datePublished = articleData.datePublished;
-  webPage.dateModified = articleData.dateModified ?? articleData.datePublished;
+  if (articleData.datePublished) webPage.datePublished = articleData.datePublished;
+  if (articleData.dateModified) webPage.dateModified = articleData.dateModified;
   webPage.author = { "@id": PERSON_ID };
   webPage.publisher = { "@id": ORG_ID };
   webPage.mainEntityOfPage = { "@id": PAGE_ID };
@@ -185,9 +187,10 @@ if (itemList && itemList.length > 0) {
 if (extraSchema && extraSchema.length > 0) graph.push(...extraSchema);
 
 const jsonLd = { "@context": "https://schema.org", "@graph": graph };
-// Visible article date (same source as the JSON-LD dates, so they always match)
-const shownDate = pageType === 'article' && articleData ? (articleData.dateModified ?? articleData.datePublished) : null;
-const shownDateLabel = articleData?.dateModified ? 'Opdateret' : 'Udgivet';
+// Byline on all articles. Date only where readers expect one: checked facts, blog posts and fishing trips
+const showByline = pageType === 'article' && !!articleData;
+const shownDate = !showByline ? null : articleData.dateModified ?? (/^\/(blog|fisketure)\//.test(Astro.url.pathname) ? articleData.datePublished : null);
+const shownDateLabel = articleData?.dateModified ? 'Tjekket' : 'Udgivet';
 const shownDateText = shownDate ? new Date(shownDate).toLocaleDateString('da-DK', { day: 'numeric', month: 'long', year: 'numeric' }) : null;
 ---
 
@@ -567,8 +570,8 @@ const shownDateText = shownDate ? new Date(shownDate).toLocaleDateString('da-DK'
       </div>
     </header>}
 
-    <main id="indhold" class={shownDate ? 'has-date' : undefined}>
-      {shownDate && <p class="page-date"><span>{shownDateLabel} <time datetime={shownDate}>{shownDateText}</time> · Af <a href="/om-mig/">Aldin Glavas</a></span></p>}
+    <main id="indhold" class={showByline ? 'has-date' : undefined}>
+      {showByline && <p class="page-date"><span>{shownDate && <>{shownDateLabel}{' '}<time datetime={shownDate}>{shownDateText}</time> · </>}Af <a href="/om-mig/">Aldin Glavas</a></span></p>}
       <slot />
     </main>
 

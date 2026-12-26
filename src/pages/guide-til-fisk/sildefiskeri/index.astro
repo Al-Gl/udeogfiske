@@ -37,8 +37,8 @@ const sildeItems = sildeFinder.map((f) => {
 });
 
 const sildSeasons: Array<'peak' | 'good' | 'poor'> = [
-  'poor', 'poor', 'good', 'peak', 'peak', 'poor',
-  'poor', 'poor', 'good', 'good', 'good', 'good',
+  'good', 'good', 'good', 'peak', 'peak', 'poor',
+  'poor', 'poor', 'peak', 'good', 'good', 'good',
 ];
 
 const related = [
@@ -79,7 +79,7 @@ const related = [
 const faqs = [
   {
     question: "Kan man fange sild lige nu?",
-    answer: "Fra slutningen af marts til midten af maj kan du fange forårssild fra moler og havne. Fra september og frem til jul er det høstsild, mest fra båd. Uden for de to perioder er chancen lille. Hold øje med fiskegrupper på sociale medier, for meldingerne kommer hurtigt, når en stime er fundet.",
+    answer: "Fra slutningen af marts til midten af maj kan du fange forårssild fra moler og havne. Fra september er det høstsilden, og den kan fanges vinteren igennem, mest fra båd. Om sommeren er chancen mindst. Hold øje med fiskegrupper på sociale medier, for meldingerne kommer hurtigt, når en stime er fundet.",
   },
   {
     question: "Hvor store bliver sild i Danmark?",
@@ -138,7 +138,7 @@ const about = [
       <div class="answer-capsule">
         <span class="ac-label">Kort fortalt</span>
         <h2 class="ac-q">Hvornår og hvordan fanger man sild?</h2>
-        <p class="ac-a">Du fanger sild fra mole og havn i <strong>april og starten af maj</strong>. Brug et sildeforfang med 3-6 små fluer og et lod på 20-40 gram for enden. Kast ud, og vip med stangen, så fluerne bevæger sig. Mærker du den første sild, så vent 30-60 sekunder med at spinde ind. Så får du ofte flere med op. Fra september til jul kommer høstsilden, som mest fanges fra båd.</p>
+        <p class="ac-a">Du fanger sild fra mole og havn i <strong>april og starten af maj</strong>. Brug et sildeforfang med 3-6 små fluer og et lod på 20-40 gram for enden. Kast ud, og vip med stangen, så fluerne bevæger sig. Mærker du den første sild, så vent 30-60 sekunder med at spinde ind. Så får du ofte flere med op. Høstsilden kommer i september og kan fanges hele vinteren, mest fra båd.</p>
       </div>
 
       <AuthorProfile
@@ -151,14 +151,14 @@ const about = [
         species="Sild"
         seasons={sildSeasons}
         title="Bedste fisketider for sild"
-        subtitle="April og maj er højsæson. Efteråret giver en sæson mere."
-        note="Forårstrækket i april og maj giver det bedste fiskeri fra moler og havne, for eksempel i Øresund. Om efteråret står silden dybere."
+        subtitle="April, maj og september er bedst. Høstsilden bliver vinteren over."
+        note="Forårstrækket i april og maj giver det bedste fiskeri fra moler og havne, for eksempel i Øresund. Om efteråret og vinteren står silden dybere."
       />
 
       <article class="article">
         <h2>Hvornår er silden i Danmark?</h2>
         <p>Silden kommer to gange om året. De første forårssild dukker op i slutningen af marts, men jeg synes først, fiskeriet begynder rigtigt i april. Normalt er silden her til midten af maj, nogle år helt til juni, men så sent bliver den svær at fange.</p>
-        <p>Høstsilden kommer i september og bliver frem til jul. Den har ædt hele sommeren og er derfor større og federe, men den står på dybere vand og er sværere at nå fra land.</p>
+        <p>Høstsilden kommer i september, og den kan fanges hele vinteren. Den har ædt hele sommeren og er derfor større og federe. I december er det den, der bliver til julesild. Den står på dybere vand og er sværere at nå fra land, så her er en båd eller en havn med dybt vand en fordel.</p>
 
         <div class="prey-table-wrap" role="region" aria-label="Forårssild sammenlignet med høstsild">
           <table class="prey-table">
@@ -179,7 +179,7 @@ const about = [
               </tr>
               <tr>
                 <th scope="row" data-label="Sildetype">Høstsild</th>
-                <td data-label="Hvornår">September til jul</td>
+                <td data-label="Hvornår">September og vinteren igennem</td>
                 <td data-label="Hvor">Dybere vand, mest fra båd</td>
                 <td data-label="Størrelse">Større og federe</td>
               </tr>
@@ -192,7 +192,17 @@ const about = [
         </TipBox>
 
         <h2>Hvor fanger man sild?</h2>
-        <p>Silden kan fanges i saltvand i stort set hele landet, når der er lidt dybde. Derfor er moler og havne de bedste steder fra land. Bor du ved Øresund, kan du begynde med min guide til <a href="/fiskepladser/koebenhavn/">fiskepladser i København</a>. Er du ny på molen, så læs også om <a href="/fiskeguide/fiskeri-paa-mole/">fiskeri på mole</a>.</p>
+        <p>Silden kan fanges i saltvand i stort set hele landet, når der er lidt dybde. Derfor er moler og havne de bedste steder fra land. Er du ny på molen, så læs også om <a href="/fiskeguide/fiskeri-paa-mole/">fiskeri på mole</a>.</p>
+
+        <h2>Hvor kan man fiske sild i Øresund?</h2>
+        <p>Vil du have sild med hjem, så tag nord for København:</p>
+        <ul>
+          <li><strong>Helsingør Havn.</strong> Prøv molen på Kronborgsiden af Statshavnen eller den lange nordmole ved lystbådehavnen. Du må ikke fiske fra selve molehovedet i Statshavnen.</li>
+          <li><strong>Rungsted Havn.</strong> Her fisker du fra molerne. Der er let adgang, også med børn.</li>
+          <li><strong>Skovshoved Havn.</strong> Havnens regler kræver, at du får tilladelse af havnekontoret, før du fisker.</li>
+        </ul>
+        <p>I København er <strong>Oceankaj, Langelinie og Prøvestenen</strong> de steder, jeg vil pege på. De ligger alle i Københavns Havn, og her er det <strong>forbudt at tage sild med hjem</strong> på grund af kviksølv. Du må gerne fange dem, men de skal ud igen. Forbuddet gælder også torsk, skrubbe, aborre og ål.</p>
+        <p>Havnen har også sine egne regler. Du må ikke bundfiske eller mede, og du må ikke fiske fra de sikrede kajer. Langelinie Lystbådehavn er altid lukket for fiskeri, og den sydlige ende af Langeliniekaj er lukket fra 1. maj til 30. september. Se <a href="https://byoghavn.dk/havnen/fiskeri/" target="_blank" rel="noopener">By &amp; Havns kort</a>, før du tager afsted. Du finder flere steder i min guide til <a href="/fiskepladser/koebenhavn/">fiskeri i København</a>.</p>
 
         <h2>Hvordan fisker man med sildeforfang?</h2>
         <p>Et sildeforfang er 3-6 små fluer på en line med et blylod eller en pirk nederst. Loddet er det, du kaster med, så vælg en vægt, der passer til din stangs kastevægt.</p>

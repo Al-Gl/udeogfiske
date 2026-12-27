@@ -1,5 +1,6 @@
 ---
 import { getProduct, formatPrice } from '../lib/feed';
+import { usedGear } from '../data/used-gear';
 
 interface Props {
   productId: string;
@@ -17,6 +18,8 @@ if (!product) {
   throw new Error(`Affiliate: product ${productId} not found in feed`);
 }
 
+// Only gear Aldin has used gets a personal label (see used-gear.ts).
+const tag = usedGear.has(productId) ? 'Jeg anbefaler' : 'Forslag';
 const link = href ?? product.url;
 const imageSrc = image ?? product.image;
 const inStock = product.stock.toLowerCase().includes('in stock');
@@ -26,12 +29,12 @@ const discountPct = hasDiscount
   : 0;
 ---
 
-<aside class="aff" aria-label={`Anbefalet produkt: ${product.name}`}>
+<aside class="aff" aria-label={`${tag}: ${product.name}`}>
   <span class="aff-tag">
     <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
       <path d="M12 2l2.39 6.95H22l-6.18 4.49L18.21 22 12 17.27 5.79 22l2.39-8.56L2 8.95h7.61L12 2z" />
     </svg>
-    Jeg anbefaler
+    {tag}
   </span>
 
   <div class="aff-body">

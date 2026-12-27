@@ -1,5 +1,6 @@
 ---
 import { getProduct, formatPrice } from '../lib/feed';
+import { usedGear } from '../data/used-gear';
 
 interface ProductSpec {
   productId: string;
@@ -17,6 +18,9 @@ interface Props {
 }
 
 const { title, intro, products, cta = 'Se hos Fiskegrej' } = Astro.props;
+
+// Only a set where Aldin has used every item gets the personal label (see used-gear.ts).
+const tag = products.every((p) => usedGear.has(p.productId)) ? 'Mit valg' : 'Forslag';
 
 const resolved = products.map((spec) => {
   const product = getProduct(spec.productId);
@@ -38,7 +42,7 @@ const resolved = products.map((spec) => {
       <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
         <path d="M12 2l2.39 6.95H22l-6.18 4.49L18.21 22 12 17.27 5.79 22l2.39-8.56L2 8.95h7.61L12 2z" />
       </svg>
-      Mit valg
+      {tag}
     </span>
     <h3 class="trio-title">{title}</h3>
     {intro && <p class="trio-intro">{intro}</p>}

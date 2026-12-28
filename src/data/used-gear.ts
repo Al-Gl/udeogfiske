@@ -2,6 +2,8 @@
 // Product boxes only say "Jeg anbefaler" / "Mit valg" for ids in this list; everything else says "Forslag".
 // Add an id only when Aldin says they have used that exact product.
 export const usedGear = new Set([
+  '44377', // Savage Gear Line Thru Sandeel, Motor Oil 19 g (Aldin, 2026-12-28)
+  '47980', // Savage Gear Line Thru Sandeel, Motor Oil 15 g (Aldin, 2026-12-28)
   '504729', // DAM Floating Landing Net XL
   '504903', // Lineaeffe Take Askashi Fluorocarbon 50m
   '63717', // Berkley Powerbait Glitter SYNKENDE

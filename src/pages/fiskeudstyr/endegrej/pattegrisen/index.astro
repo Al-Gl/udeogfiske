@@ -1,0 +1,312 @@
+---
+import MainLayout from '../../../../layouts/MainLayout.astro';
+import RelatedRow from '../../../../components/RelatedRow.astro';
+import AuthorProfile from '../../../../components/AuthorProfile.astro';
+import TipBox from '../../../../components/TipBox.astro';
+import Affiliate from '../../../../components/Affiliate.astro';
+import GuideLink from '../../../../components/GuideLink.astro';
+
+const related = [
+  {
+    title: "Bombardafiskeri",
+    description: "Fisk fluer langt ude med din almindelige spinnestang.",
+    href: "/fiskeguide/bombarda-fiskeri/",
+    image: "/images/kyst_fiskeri.jpg",
+    alt: "Fiskeri på kysten",
+    chip: "Teknik",
+  },
+  {
+    title: "Savage Gear Sandeel",
+    description: "Gennemløberen til de dage, hvor havørreden jager tobis.",
+    href: "/fiskeudstyr/endegrej/savage-gear-sandeel/",
+    image: "/images/endegrej.png",
+    alt: "Blink og gennemløbere",
+    chip: "Blink",
+  },
+  {
+    title: "Havørredfiskeri",
+    description: "Sæson, grej, teknik og pladser langs hele kysten.",
+    href: "/guide-til-fisk/havorredfiskeri/",
+    image: "/images/havørred_card.jpeg",
+    alt: "Havørredfiskeri på kysten",
+    chip: "Art",
+  },
+];
+
+const faqs = [
+  {
+    question: "Hvad imiterer Pattegrisen?",
+    answer: "Pattegrisen imiterer en <strong>reje</strong>. De lange fjer ligner ben og følehorn, og de får fluen til at svæve, når du holder pause i indtagningen.",
+  },
+  {
+    question: "Hvilken størrelse Pattegris skal jeg bruge?",
+    answer: "<strong>Str. 6</strong> er et godt sted at starte og den størrelse, sortimentet her på siden er bundet på. Fluebindere bruger også str. 4, hvis de vil have en større reje.",
+  },
+  {
+    question: "Kan man fiske Pattegrisen uden fluestang?",
+    answer: "Ja. Bind den på et langt forfang bag et <a href=\"/fiskeguide/bombarda-fiskeri/\">bombardaflåd</a>, og kast med en almindelig spinnestang. Spin langsomt med pauser.",
+  },
+  {
+    question: "Hvem har opfundet Pattegrisen?",
+    answer: "Claus Eriksen fra Fyn. Den blev kendt i hele landet efter filmen Havørredens Hemmeligheder 2 fra 2006.",
+  },
+];
+---
+
+<MainLayout
+  title="Pattegrisen flue | Farve, størrelse og fiskeri efter havørred"
+  description="Pattegrisen er en af de bedste kystfluer til havørred. Se, hvilken farve og størrelse du skal købe, hvornår den virker, og hvordan du fisker den."
+  canonical="https://udeogfiske.dk/fiskeudstyr/endegrej/pattegrisen/"
+  pageType="article"
+  breadcrumbs={[
+    { name: "Forside", url: "/" },
+    { name: "Fiskeudstyr", url: "/fiskeudstyr/" },
+    { name: "Endegrej", url: "/fiskeudstyr/endegrej/" },
+    { name: "Pattegrisen" },
+  ]}
+  articleData={{
+    headline: "Pattegrisen: rejefluen til havørred på kysten",
+    image: "/images/fluefiskeri_kast.jpg",
+  }}
+  faq={faqs}
+>
+
+  <section class="pg-hero">
+    <div class="pg-ctn">
+      <nav class="pg-bc">
+        <a href="/">Forside</a>
+        <span>›</span>
+        <a href="/fiskeudstyr/">Fiskeudstyr</a>
+        <span>›</span>
+        <a href="/fiskeudstyr/endegrej/">Endegrej</a>
+        <span>›</span>
+        <span>Pattegrisen</span>
+      </nav>
+      <h1 class="pg-title">Pattegrisen: rejefluen til havørred</h1>
+      <p class="pg-sub">Hvilken farve og størrelse du skal købe, hvordan den skal fiskes, og hvornår den bliver i boksen.</p>
+    </div>
+  </section>
+
+  <section class="pg-body">
+    <div class="pg-ctn">
+      <div class="answer-capsule">
+        <span class="ac-label">Kort fortalt</span>
+        <h2 class="ac-q">Er Pattegrisen en god flue til havørred?</h2>
+        <p class="ac-a">Ja. Pattegrisen er en <strong>rejeflue til kysten</strong>, som kan bruges hele året og er bedst <strong>forår og efterår</strong>. Køb den i <strong>lyserød eller lys rød på krog str. 6</strong>. Den kan fiskes på både fluestang og bag et bombardaflåd, og en enkelt flue koster cirka 20-30 kr.</p>
+      </div>
+
+      <AuthorProfile
+        quote="Pattegrisen er en virkelig god flue, og jeg har fanget havørred på den. Jeg bruger den i lys rød eller lyserød. Den virker hele året, men bedst om foråret og efteråret. Om sommeren har jeg haft mindre held med den."
+      />
+
+      <article class="article">
+        <h2>Hvilken Pattegris skal du købe først?</h2>
+        <p>Start med en <strong>lyserød eller lys rød på krog str. 6</strong>. Vil du have flere farver med det samme, er et sortiment den nemmeste vej. Så har du også en i reserve, når den første sidder i tangen.</p>
+
+        <Affiliate
+          productId="67405"
+          note="Fem Pattegrise i forskellige farver på str. 6 enkeltkroge, bundet med ægte speyfjer. Det bliver cirka 20 kr. pr. flue. Jeg fisker mest med de lyserøde og lyse røde."
+        />
+
+        <h2>Hvad er Pattegrisen?</h2>
+        <p>Pattegrisen er en rejeflue til kysten. Den er skabt af Claus Eriksen fra Fyn, som først kaldte den Marcipangris-rejen, fordi den havde farve som marcipan. Hans fiskekammerater gjorde navnet kortere. Fluen blev for alvor kendt, da han fiskede med den i filmen Havørredens Hemmeligheder 2 i 2006. Du kan læse <a href="https://salar.dk/home/del-1-da-pattegrisen-blev-skabt.html" target="_blank" rel="noopener">hele historien i hans egne ord</a>.</p>
+        <p>De lange, bløde speyfjer er det særlige ved den. De lægger sig bagud, når du trækker i linen, og folder sig ud, når du stopper. Så svæver fluen i vandet ligesom en reje, i stedet for bare at synke.</p>
+
+        <figure class="own-photo">
+          <img src="/images/flueboks_aldin.jpg" alt="Åben flueboks med lyserøde og orange rejefluer nederst til højre" loading="lazy" width="964" height="1280" />
+          <figcaption>Min egen flueboks. Rejefluerne i lyserød og orange sidder nederst til højre.</figcaption>
+        </figure>
+
+        <h2>Hvilken farve er bedst?</h2>
+        <p>Jeg bruger lys rød og lyserød. Det passer med det, Claus Eriksen selv skriver: Den blege lyserøde er nem for havørreden at få øje på og ligner stadig en reje. En helt skarp pink eller rød bliver efter hans erfaring for unaturlig i klart vand.</p>
+
+        <div class="prey-table-wrap" role="region" aria-label="Farver på Pattegrisen">
+          <table class="prey-table">
+            <thead>
+              <tr>
+                <th scope="col">Farve</th>
+                <th scope="col">Hvornår</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row" data-label="Farve">Lyserød og lys rød</th>
+                <td data-label="Hvornår">Dem jeg selv bruger</td>
+              </tr>
+              <tr>
+                <th scope="row" data-label="Farve">Sandfarvet og grå</th>
+                <td data-label="Hvornår">Ligner en ægte reje mest, men er sværere for fisken at se</td>
+              </tr>
+              <tr>
+                <th scope="row" data-label="Farve">Skarp pink</th>
+                <td data-label="Hvornår">Grumset vand, hvor fluen skal ses</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>Hvornår på året fisker Pattegrisen bedst?</h2>
+        <p>Den kan bruges hele året, og jeg har fanget havørred på den. <strong>Bedst synes jeg, den er om foråret og efteråret.</strong> Om sommeren har den ikke været lige så god for mig.</p>
+        <p>Her er Claus Eriksen og jeg ikke enige. Han kalder den <a href="https://salar.dk/home/del-2-pattegrisen-g-r-til-filmen.html" target="_blank" rel="noopener">en suveræn sommerflue</a>, så lad den ikke blive hjemme i juli, bare fordi jeg har haft det bedre med den om foråret. Prøv den tidligt om morgenen.</p>
+
+        <h2>Hvordan fisker du Pattegrisen?</h2>
+        <p>Fluen skal have træk og pauser. Tag linen ind i ryk, og hold så stille et øjeblik, så fjerene kan folde sig ud. Skift mellem korte, rolige ryk og lange, hurtige, indtil du finder ud af, hvad fiskene vil have den dag.</p>
+
+        <h3>På fluestang</h3>
+        <p>En 9 fods stang i klasse 6 er det normale valg på kysten. Brug en flydende line på lavt vand og en intermediate, når der er bølger, eller fluen skal lidt længere ned. Fisk den hen over tang, sten og leopardbund, hvor rejerne holder til.</p>
+
+        <h3>På spinnestang med bombarda</h3>
+        <p>Du behøver ikke en fluestang. Bag et <a href="/fiskeguide/bombarda-fiskeri/">bombardaflåd</a> kan du kaste Pattegrisen langt ud med din almindelige kyststang. Spin langsomt, og læg pauser ind, så fluen får lov at svæve.</p>
+
+        <TipBox label="Tip">
+          Giv fluen et par sekunder i vandet, før du begynder at trække, og se på den tæt på land. Folder fjerene sig ud, når du stopper, fisker den rigtigt. Klistrer de sammen, så skyl den og red fibrene fri med fingrene.
+        </TipBox>
+
+        <h2>Hvornår skal du vælge en anden flue?</h2>
+        <ul>
+          <li><strong>Når havørreden jager tobis eller sild.</strong> Så er en slank fiskeflue bedre. På spinnestang er det oplagt at skifte til en <a href="/fiskeudstyr/endegrej/savage-gear-sandeel/">Sandeel</a>.</li>
+          <li><strong>Når børsteormene sværmer.</strong> Start med en børsteormeflue, og hav Pattegrisen klar som nummer to. Sådan gjorde jeg på <a href="/fisketure/fisketur-til-hammer-bakke/">turen til Hammer Bakke</a>, hvor Pattegrisen gav hug, men ingen fisk på land.</li>
+          <li><strong>Om natten.</strong> Her anbefaler Claus Eriksen normalt en stor, mørk flue i overfladen.</li>
+        </ul>
+
+        <h2>Sortiment eller enkelte fluer?</h2>
+        <p>Sortimentet er billigst pr. flue og godt, hvis du ikke ved, hvilken farve du vil have. Ved du det, så køb to-tre ens i den farve, så du har en i reserve. Pattegrisen fra Unique koster lidt mere pr. styk og er bundet på Ahrex-kroge med speyhackler fra Whiting.</p>
+
+        <Affiliate
+          productId="54797"
+          note="Enkelte Pattegrise, hvor du selv vælger farven. Bundet på Ahrex NS156-kroge med originale speyhackler fra Whiting. Godt, når du allerede ved, hvilken farve du vil have flere af."
+        />
+
+        <GuideLink
+          href="/fiskeguide/fluefiskeri/"
+          title="Læs guiden til fluefiskeri"
+          desc="Stang, hjul, line og de første kast, hvis du er ny med fluestangen."
+        />
+      </article>
+
+      <h2 id="faq" class="faq-heading">Ofte stillede spørgsmål</h2>
+      <div class="faq-list">
+        {faqs.map(f => (
+          <details class="faq-item">
+            <summary><h3>{f.question}</h3></summary>
+            <div class="faq-answer">
+              <p set:html={f.answer} />
+            </div>
+          </details>
+        ))}
+      </div>
+
+      <RelatedRow items={related} />
+
+    </div>
+  </section>
+
+</MainLayout>
+
+<style>
+  .pg-hero {
+    position: relative;
+    background:
+      linear-gradient(90deg, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0.4) 55%, rgba(0, 0, 0, 0.15) 100%),
+      url('/images/fluefiskeri_kast.jpg') center/cover no-repeat;
+    padding: 5rem 0 4.5rem;
+  }
+  .pg-ctn { max-width: 1040px; margin: 0 auto; padding: 0 1.5rem; }
+  .pg-bc {
+    display: flex; align-items: center; gap: 0.5rem;
+    font-size: 0.8125rem; color: rgba(255,255,255,0.65);
+    margin-bottom: 1.25rem; flex-wrap: wrap;
+  }
+  .pg-bc a { color: rgba(255,255,255,0.65); transition: color 0.15s; }
+  .pg-bc a:hover { color: #ffffff; }
+  .pg-title {
+    font-size: clamp(2rem, 5vw, 3rem); font-weight: 700; color: #ffffff;
+    letter-spacing: -0.03em; line-height: 1.1; margin-bottom: 0.875rem;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+  }
+  .pg-sub {
+    font-size: 1.0625rem; font-weight: 300; color: rgba(255,255,255,0.85);
+    line-height: 1.65; max-width: 580px; text-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+  }
+  .pg-body { padding: 3.5rem 0 5rem; }
+  .answer-capsule {
+    background: #ffffff; border: 1px solid #e5e7eb; border-left: 4px solid #0d4a5e;
+    border-radius: 10px; padding: 1.25rem 1.5rem 1.375rem;
+    margin: 0 auto 2.5rem; max-width: 760px;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+  }
+  .ac-label {
+    display: inline-block; font-size: 0.6875rem; font-weight: 600;
+    text-transform: uppercase; letter-spacing: 0.12em;
+    color: #0d4a5e; margin-bottom: 0.5rem;
+  }
+  .ac-q { font-size: 1.0625rem; font-weight: 600; color: #111827; letter-spacing: -0.01em; margin-bottom: 0.625rem; }
+  .ac-a { font-size: 0.9375rem; color: #4b5563; line-height: 1.7; }
+  .ac-a strong { color: #111827; font-weight: 600; }
+
+  .article { max-width: 760px; margin: 0 auto; }
+  .article p { font-size: 1rem; color: #374151; line-height: 1.8; margin-bottom: 1.25rem; }
+  .article p strong { color: #111827; font-weight: 700; }
+  .article a { color: #0d4a5e; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+  .article a:hover { color: #c47d0a; }
+  .article h2 {
+    font-size: 1.625rem; font-weight: 700; color: #111827;
+    letter-spacing: -0.02em; line-height: 1.25; margin: 2.5rem 0 1rem;
+  }
+  .article h3 {
+    font-size: 1.25rem; font-weight: 700; color: #111827;
+    letter-spacing: -0.015em; line-height: 1.3; margin: 2rem 0 0.75rem;
+  }
+  .article ul { margin: 0 0 1.5rem 1.25rem; padding: 0; }
+  .article ul li {
+    font-size: 1rem; color: #374151; line-height: 1.75;
+    margin-bottom: 0.5rem; list-style: disc;
+  }
+  .article ul li strong { color: #111827; font-weight: 700; }
+
+  .faq-heading {
+    font-size: 1.625rem; font-weight: 700; color: #111827;
+    letter-spacing: -0.02em; line-height: 1.25;
+    margin: 4rem auto 1rem; max-width: 760px;
+  }
+
+  /* ─────────────  Comparison table  ───────────── */
+  .prey-table-wrap {
+    margin: 1.5rem 0;
+    background: #ffffff; border: 1px solid #e5e7eb; border-radius: 14px; overflow: hidden;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 18px -16px rgba(15, 23, 42, 0.14);
+  }
+  .prey-table { width: 100%; border-collapse: collapse; font-size: 0.9375rem; color: #374151; }
+  .prey-table thead { background: linear-gradient(to bottom, #f8fafc, #eef2f6); border-bottom: 1px solid #e5e7eb; }
+  .prey-table thead th {
+    padding: 0.85rem 1rem; text-align: left; font-size: 0.7rem; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.08em; color: #475569; white-space: nowrap;
+  }
+  .prey-table tbody tr { border-top: 1px solid #f1f5f9; transition: background 0.15s ease; }
+  .prey-table tbody tr:hover { background: #f8fbfc; }
+  .prey-table th[scope="row"], .prey-table td {
+    padding: 0.95rem 1rem; vertical-align: top; text-align: left; line-height: 1.5; font-weight: 400;
+  }
+  .prey-table th[scope="row"] { font-weight: 700; color: #0d4a5e; white-space: nowrap; }
+
+  @media (max-width: 720px) {
+    .prey-table-wrap { border-radius: 12px; }
+    .prey-table thead {
+      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden;
+      clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+    }
+    .prey-table, .prey-table tbody, .prey-table tr { display: block; width: 100%; box-sizing: border-box; }
+    .prey-table tr { padding: 1rem 1.125rem 1.125rem; border-top: 1px solid #f1f5f9; }
+    .prey-table th[scope="row"], .prey-table td {
+      display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 0.75rem; padding: 0.3rem 0; white-space: normal;
+    }
+    .prey-table th[scope="row"] {
+      font-size: 1.0625rem; grid-template-columns: 1fr;
+      margin-bottom: 0.4rem; padding-bottom: 0.4rem; border-bottom: 1px solid #f1f5f9;
+    }
+    .prey-table td::before {
+      content: attr(data-label); font-size: 0.7rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.06em; color: #6b7280; align-self: start; padding-top: 0.15rem;
+    }
+  }
+</style>

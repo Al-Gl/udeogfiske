@@ -576,7 +576,7 @@ const about = [
         </figure>
 
         <h2>Hvordan opfører havørreden sig året rundt?</h2>
-        <p>Når man skal fange en havørred, er der nogle ting man skal holde øje med og årstiderne er nok den vigtiste brik i spillet. Afhængigt af årstiden, opfører havørreden sig anderledes. Derfor er det også vigtigt at kunne forstå havørreden, samt dens mønstre året rundt.</p>
+        <p>Når man skal fange en havørred, er der nogle ting man skal holde øje med og årstiderne er nok den vigtiste brik i spillet. Afhængigt af årstiden, opfører havørreden sig anderledes. Derfor er det også vigtigt at kunne forstå havørreden, samt dens mønstre året rundt. Er du mest ude efter at få bid, og er havørreden træg, så se i <a href="/saesonguide/">sæsonguiden</a>, hvilke andre fisk der er i sæson.</p>
 
         <div class="ss-carousel" data-current-index={currentSeasonIndex}>
           <div class="ss-stage">
@@ -673,7 +673,7 @@ const about = [
               if (!card) return;
               track.scrollTo({
                 left: card.offsetLeft - track.offsetLeft,
-                behavior: instant ? 'auto' : 'smooth',
+                behavior: instant ? 'instant' : 'smooth',
               });
             };
 
@@ -2099,6 +2099,7 @@ const about = [
     margin-bottom: 0.5rem;
   }
   .yb-title {
+    scroll-margin-top: 110px;
     font-size: clamp(1.375rem, 2.6vw, 1.75rem);
     font-weight: 700;
     color: #111827;
@@ -2206,6 +2207,7 @@ const about = [
   @media (max-width: 720px) {
     .yb-vinter .yb-grid { grid-template-columns: 1fr; }
     .year-bands { gap: 1rem; margin: 3rem auto 2.5rem; }
+    .yb-title { scroll-margin-top: 180px; }
     .yb-head { padding: 0.75rem 1rem; }
     .yb-grid { grid-template-columns: 1fr; }
     .yb-tile { border-right: 0; border-bottom: 1px solid #f1f5f9; }

@@ -4,11 +4,7 @@ import RelatedRow from '../../../components/RelatedRow.astro';
 import SeasonCalendar from '../../../components/SeasonCalendar.astro';
 import AuthorProfile from '../../../components/AuthorProfile.astro';
 import DifficultyMeter from '../../../components/DifficultyMeter.astro';
-import Affiliate from '../../../components/Affiliate.astro';
 import DidYouKnow from '../../../components/DidYouKnow.astro';
-import TipBox from '../../../components/TipBox.astro';
-import StatHighlight from '../../../components/StatHighlight.astro';
-import GuideLink from '../../../components/GuideLink.astro';
 import { getProduct, formatPrice } from '../../../lib/feed';
 
 // Sæson-vælger — anbefalet agn pr. årstid. Cards are pre-rendered server-side
@@ -53,7 +49,7 @@ const havorredSeasons: Array<'peak' | 'good' | 'poor'> = [
 
 const preyTable = [
   { byttedyr: 'Børsteorm', season: 'Forår (marts–april)', habitat: 'Sand/mudderbund, nær ålegræs/muslinger', technique: 'Ormeimitationer (flue/blink, rød/sort/brun), langsom & jævnt indtag.' },
-  { byttedyr: 'Tobis', season: 'Forår, sommer', habitat: 'Sandbund, åbent vand', technique: '—' },
+  { byttedyr: 'Tobis', season: 'Forår, sommer', habitat: 'Sandbund, åbent vand', technique: 'Slanke gennemløbere og kystblink i grøn, blå eller sølv.' },
   { byttedyr: 'Rejer / Tanglopper', season: 'Hele året', habitat: 'Tangbælter, sten, lavt vand, sandbund', technique: 'Reje-/Gammarus-fluer (Pattegris, Kobberbasse), varieret indtag.' },
   { byttedyr: 'Kutlinger', season: 'Hele året (især sommer)', habitat: 'Tang, sten, sandbund', technique: 'Goby-imitationer (flue/små blink, mørk/naturlig), bundnær.' },
   { byttedyr: 'Sild / Brisling', season: 'Forår, efterår, vinter', habitat: 'Åbent vand, strømrender, dybere sund/kanaler', technique: 'Større blink/fluer (sølv/blå/naturlig), varieret indtag.' },
@@ -66,7 +62,7 @@ const seasons = [
     name: 'Forår',
     months: 'Marts–Maj',
     accent: 'spring',
-    lead: 'Foråret er ofte den bedste tid for havørredfiskeri. Når vandet bliver varmere, trækker de sultne ørreder fra fjordene ud mod åbent hav for at æde sig store og stærke. I april og maj kan du opleve virkelig godt fiskeri, især hvis du er mobil og skifter fiskeplads, når du ikke mærker fisk. I marts kan du også ramme børsteormenes sværmning, der giver heftigt fiskeri med agn, der ligner børsteorm.',
+    lead: 'Når vandet bliver varmere, trækker de sultne fisk fra fjordene ud langs den åbne kyst. Vær mobil, og skift plads, hvis du ikke mærker noget. I marts kan du ramme børsteormens sværmning, og så skal agnet ligne en børsteorm.',
     facts: [
       { label: 'Bedste tidspunkter', value: 'April og maj (morgen/aften i varmt vejr)' },
       { label: 'Favorit-agn', value: 'Blink, flue, børsteormsflue ved sværmning' },
@@ -78,7 +74,7 @@ const seasons = [
     name: 'Sommer',
     months: 'Juni–August',
     accent: 'summer',
-    lead: 'Sommerfiskeri efter havørreder kan være svært, fordi varmere kystvand presser ørrederne ud på dybere og køligere vand i dagtimerne. De bedste chancer får du derfor sen aften, nat eller tidlig morgen, når fiskene igen trækker tættere på kysten. Sommeren er også sæsonen for de store fisk — mange havørreder har spist sig tykke i foråret og kan ofte være over 50 cm.',
+    lead: 'Varmt vand presser fisken ud på dybt om dagen. Fisk sen aften, nat eller tidlig morgen, når den trækker ind igen. Mange af fiskene har ædt sig tykke i foråret og kan være over 50 cm.',
     facts: [
       { label: 'Bedste tidspunkter', value: 'Aften, nat og tidlig morgen' },
       { label: 'Favorit-agn', value: 'Mørke agn højt i vandet (når det er mørkt), evt. mindre blink sidst på sommeren' },
@@ -90,12 +86,12 @@ const seasons = [
     name: 'Efterår',
     months: 'September–November',
     accent: 'autumn',
-    lead: 'Efteråret kan give rigtig godt havørredfiskeri — i starten af efteråret langs kysten, senere i fjordene. Der findes to typer fisk nu: blanke havørreder på 40–50 cm, som springer gydningen over, og farvede (oftest større) gydetræk-fisk. Bemærk fredning fra 16. november. Efterårsørreder kan være kræsne, da de ikke spiser meget op til gydningen. I tidligt efterår er morgen/aften bedst, mens du senere kan fange fisk midt på dagen, når vejret bliver koldere. Fiskene er desuden mere spredt end i forår og sommer.',
+    lead: 'Først langs kysten, senere i fjordene. Nu er der både blanke fisk og farvede gydefisk, og fiskene er mere spredt end om foråret. Når det bliver koldt, kan midt på dagen være bedst.',
     facts: [
       { label: 'Bedste tidspunkter', value: 'Morgen/aften i tidligt efterår, midt på dagen i koldt vejr' },
       { label: 'Favorit-agn', value: 'Blink, fluer i mindre størrelser' },
       { label: 'Placering', value: 'Kyst og fjord (fiskene trækker op mod åer/bække)' },
-      { label: 'Fredning', value: 'Starter 16. november for gydende fisk' },
+      { label: 'Fredning', value: 'Starter 16. november for farvede fisk' },
     ],
   },
   {
@@ -103,12 +99,12 @@ const seasons = [
     name: 'Vinter',
     months: 'December–Februar',
     accent: 'winter',
-    lead: 'Om vinteren trækker mange havørreder op i varmere fjorde og åer for at gyde. Saltindholdet er lavere, og vandet ofte lidt lunere end ved kysten. Andre havørreder søger på dybere havvand. Når du finder en stime, kan du opleve fremragende vinterfiskeri — især med skarpe farver på blink, gennemløbere eller flue. Bemærk fredningen 16. november til 15. januar, og genudsæt tynde "nedfaldsfisk" i dårlig kondition.',
+    lead: 'Mange fisk søger ind i fjordene, hvor der er mindre salt i vandet. Finder du en stime, kan det blive rigtig godt. Prøv med skarpe farver, og sæt de tynde nedfaldsfisk ud igen.',
     facts: [
       { label: 'Bedste tidspunkter', value: 'Midt på dagen' },
       { label: 'Favorit-agn', value: 'Skarpe farver i koldt vand (blink, gennemløber, flue)' },
-      { label: 'Fredning', value: '16. november til 15. januar for gydetræk-fisk' },
-      { label: 'Nedfaldsfisk', value: 'Tynde, udtjente fisk — genudsæt dem for bedre bestande' },
+      { label: 'Fredning', value: '16. november til 15. januar for farvede fisk' },
+      { label: 'Nedfaldsfisk', value: 'Magre fisk, der har gydt. Sæt dem ud igen' },
     ],
   },
 ];
@@ -122,15 +118,6 @@ const monthToSeasonId: Record<number, string> = {
 };
 const currentSeasonId = monthToSeasonId[new Date().getMonth()];
 const currentSeasonIndex = seasons.findIndex((s) => s.id === currentSeasonId);
-
-const foodItems = [
-  { name: 'Børsteorm', image: '/images/børsteorm.jpg', alt: 'Børsteorm — vigtigt fødeemne for havørred om foråret' },
-  { name: 'Tobis', image: '/images/Tobiasz.jpg', alt: 'Tobis (sandál) — havørredens foretrukne bytte på åben kyst' },
-  { name: 'Rejer', image: '/images/Palaemon_serratus_Croazia.jpg', alt: 'Reje — vigtigt fødeemne i fjordene' },
-  { name: 'Tanglopper', image: '/images/tangloppe_card.jpg', alt: 'Tangloppe — bunddyr som havørreden æder hele året' },
-  { name: 'Insekter', image: '/images/insekt_card.jpg', alt: 'Insekter på vandoverfladen — vigtige om sommeren' },
-  { name: 'Småfisk', image: '/images/fisk_card.jpg', alt: 'Småfisk som sild, kutling og hundestejle' },
-];
 
 const related = [
   {
@@ -161,48 +148,60 @@ const related = [
 
 const faqs = [
   {
-    question: "Hvornår er den bedste tid at fiske havørred?",
-    answer: "Forår (marts–maj) og efterår (september–november) er de bedste perioder for havørredfiskeri i Danmark. Havørreden er mest aktiv ved vandtemperaturer mellem 8–13 grader. Foråret er højsæson efter gydning, og i marts kan du opleve børsteormesværmen. Efteråret byder på større fede fisk, der æder sig til før vinterens gydning.",
+    question: "Hvor mange havørreder må man tage med hjem om dagen?",
+    answer: "Der er <strong>ingen generel grænse</strong> i det meste af Danmark. Ved Bornholm og Christiansø må du højst tage 3 havørreder om dagen, og det samme gælder pr. båd.",
   },
   {
-    question: "Hvad er mindstemålet for havørred i Danmark?",
-    answer: "Mindstemålet for havørred er 40 cm i danske farvande. Havørreden er fredet fra 16. november til 15. januar, hvor farvede fisk i gydedragt skal genudsættes. Du må kun hjemtage helt blanke fisk med løse skæl i fredningsperioden — løse skæl viser, at fisken ikke er kønsmoden og springer gydningen over.",
-  },
-  {
-    question: "Hvor er de bedste steder at fiske havørred i Danmark?",
-    answer: "De bedste pladser er Limfjorden (Mors og Thy), Fyn (\"Havørredens Ø\" — Helnæs, Fyns Hoved), Djursland (Sangstrup Klint, Fornæs, Jernhatten), Bornholms klippekyst, Isefjorden og Mariager Fjord. Find steder med blandet bund (sten, tang, sand) hvor havørreden har skjul og kan jage.",
-  },
-  {
-    question: "Hvilket fiskegrej skal jeg bruge til havørredfiskeri?",
-    answer: "Til spinnefiskeri: stang 9–10 fod (270–300 cm) med kastevægt 10–40 g, hjul i størrelse 2500–3000, 0,15–0,20 mm braid, 0,25–0,30 mm fluorocarbon forfang, blink i 12–20 g (Stikpillen, Sølvpilen, Sandeel). Naturlige farver i klart vand, stærke farver i uklart vand. Husk waders og polaroidbriller.",
-  },
-  {
-    question: "Hvilke blink fanger bedst havørred?",
-    answer: "Vinter: Stikpillen i pink/stærke farver, Sandeel Black & Red UV, gennemløbere 12–18 g. Forår: Sølvpilen i naturlige farver, Hansen SD Stripper, Savage Gear Sandeel. Sommer: lette blink 10–12 g i naturlige tobis-imitationer. Brug altid spinstop — stop indhalingen i 1 sekund, det er ofte her hugget falder.",
-  },
-  {
-    question: "Skal jeg have fisketegn for at fiske havørred?",
-    answer: "Ja, du skal have et gyldigt fisketegn hvis du er mellem 18 og 67 år. Køb online på fisketegn.dk: dagkort 40 kr., ugekort 130 kr., årskort 185 kr. Under 18 år og over 67 år kan fiske gratis. Husk at medbringe fisketegnet — det skal kunne fremvises ved kontrol.",
-  },
-  {
-    question: "Hvordan fisker jeg havørred i forskellige årstider?",
-    answer: "Forår (marts–maj): kystnært med naturlige blink, vær mobil. Sommer (juni–august): tidlig morgen/sen aften, søg dybt og koldt vand. Efterår (september–november): topfiskeri med store fede fisk, brug mørkere farver. Vinter (december–februar): grønlændere kan fanges i fjorde og beskyttede vige med stærke farver og langsom indhaling.",
-  },
-  {
-    question: "Hvad er forskellen på blanke og farvede havørreder?",
-    answer: "Blanke havørreder er sølvskinnende med løse skæl, fed krop, og er ikke kønsmodne — de må hjemtages. Magre nedgængere (nedfaldsfisk), der har gydt, skal genudsættes. Farvede havørreder i gydedragt er gylden til brunlig/kobberfarvet, hannerne udvikler kæbekrog. Farvede fisk er FREDET 16. november – 15. januar og skal altid genudsættes.",
-  },
-  {
-    question: "Må jeg tage havørred med hjem?",
-    answer: "Ja, hvis fisken er minimum 40 cm, blank med løse skæl, ikke i gydedragt (16. november – 15. januar), ikke fra fredningsbælte, og du har gyldigt fisketegn. Mange erfarne fiskere praktiserer catch & release for at bevare bestanden — især store rogn-fisk over 50 cm bør genudsættes.",
-  },
-  {
-    question: "Hvor mange havørred må man hjemtage om dagen?",
-    answer: "I det meste af Danmark er der ingen generel grænse for, hvor mange havørreder du må tage med hjem om dagen — kun mindstemål og fredningstider gælder. Den store undtagelse er farvandet omkring Bornholm og Christiansø, hvor der er en fast kvote på maksimalt 3 havørreder pr. fisker om dagen (og maksimalt 3 pr. båd).",
+    question: "Skal man have fisketegn for at fiske havørred?",
+    answer: "Ja, hvis du er <strong>mellem 18 og 67 år</strong>. Se pris, undtagelser og hvor du køber det i guiden til <a href=\"/fiskeguide/fisketegn/\">fisketegn</a>.",
   },
   {
     question: "Kan man fange havørred med orm?",
-    answer: "Ja, orm virker fint på havørred — især børsteorm ved kysten i marts under sværmningen, og regnorm i åmundinger. Jeg fisker dog selv næsten altid med kunstig agn (blink, gennemløber eller flue), fordi det giver mig mere kontrol over dybde og præsentation. Bruger du naturlig agn, skal du stadig holde dig til mindstemål og fredningsregler som ved al andet havørredfiskeri.",
+    answer: "Ja, og et almindeligt prop er nok. Jeg har fisket meget i bunden af Mariager Fjord omkring Hobro, og dér er det mest de mindre fisk, der tager ormen.",
+  },
+  {
+    question: "Kan man fange havørred på wobler?",
+    answer: "Ja. Den kan være rigtig god, hvor der er <strong>dybt vand</strong>. Tag en intermediate, som synker langsomt, i stedet for en flydende eller en hurtigt synkende.",
+  },
+];
+
+const H = '/guide-til-fisk/havorredfiskeri/';
+const guideGroups = [
+  {
+    title: 'Find fisken',
+    links: [
+      { label: 'Læs kysten', href: `${H}laes-kysten/` },
+      { label: 'Kystverden, interaktiv kyst', href: `${H}kystverden/` },
+      { label: 'Fiskeri på kysten', href: '/fiskeguide/fiskeri-paa-kysten/' },
+    ],
+  },
+  {
+    title: 'Teknik',
+    links: [
+      { label: 'Spinnefiskeri efter havørred', href: `${H}spinnefiskeri-havorred/` },
+      { label: 'Natfiskeri', href: `${H}natfiskeri-efter-havorred/` },
+      { label: 'Havørredfiskeri om vinteren', href: `${H}havorredfiskeri-vinter/` },
+      { label: 'Bombardafiskeri', href: '/fiskeguide/bombarda-fiskeri/' },
+    ],
+  },
+  {
+    title: 'Grej og agn',
+    links: [
+      { label: 'Grej til havørred', href: `${H}grej-til-havorred/` },
+      { label: 'Kystblink', href: '/fiskeudstyr/endegrej/kystblink/' },
+      { label: 'Gennemløbsblink', href: '/fiskeudstyr/endegrej/gennemlobsblink/' },
+      { label: 'Pattegrisen', href: '/fiskeudstyr/endegrej/pattegrisen/' },
+      { label: 'Waders til havørredfiskeri', href: '/fiskeudstyr/beklaedning/waders-og-stovler/waders-til-havorredfiskeri/' },
+    ],
+  },
+  {
+    title: 'Fisken og reglerne',
+    links: [
+      { label: 'Havørredtyper', href: `${H}havorredtyper/` },
+      { label: 'Konditionsfaktor', href: `${H}konditionsfaktor-havorred/` },
+      { label: 'Fredning af havørred', href: '/blog/fredning-af-havorred/' },
+      { label: 'Mindstemål og fredningstider', href: '/fiskeguide/mindstemaal-og-fredningstider/?art=havoerred' },
+    ],
   },
 ];
 
@@ -216,7 +215,7 @@ const about = [
 
 <MainLayout
   title="Havørredfiskeri på kyst og fjord | Ude og Fiske"
-  description="Ultimativ guide til havørredfiskeri i Danmark. Biologi, grej, fødeemner, årscyklus, de bedste spots på Sjælland og de forskellige typer havørred ved kysten."
+  description="Sådan fanger du havørred på kyst og fjord: bedste tid, agn til hver årstid, pladser, grej og regler. Med guider til alle årets måneder."
   canonical="https://udeogfiske.dk/guide-til-fisk/havorredfiskeri/"
   pageType="article"
   breadcrumbs={[
@@ -243,7 +242,7 @@ const about = [
         <span>Havørred</span>
       </nav>
       <h1 class="pg-title">Havørredfiskeri – Fiskeri efter havørred på kyst og fjord</h1>
-      <p class="pg-sub">Ultimativ guide til havørredfiskeri i Danmark — biologi, grej, fødeemner, årscyklus og de bedste spots.</p>
+      <p class="pg-sub">Bedste tid, agn, pladser og regler. Og en guide til hver måned i året.</p>
     </div>
   </section>
 
@@ -252,7 +251,7 @@ const about = [
       <div class="answer-capsule">
         <span class="ac-label">Kort fortalt</span>
         <h2 class="ac-q">Hvornår er den bedste tid at fiske havørred?</h2>
-        <p class="ac-a"><strong>Forår (marts–maj) og efterår (september–november) er de bedste perioder for havørredfiskeri i Danmark.</strong> Havørreden er mest aktiv ved vandtemperaturer mellem 8–13 grader. Foråret er højsæson, hvor de sultne havørreder trækker ud fra fjordene efter gydning og spiser sig fede i tanglopper, rejer og børsteorme. Især i marts kan du opleve børsteormesværmen — et fantastisk fiskeri! Efteråret byder på større fisk, der æder sig til før vinterens gydning.</p>
+        <p class="ac-a"><strong>Forår (marts–maj) og efterår (september–november) er de bedste perioder for havørredfiskeri i Danmark.</strong> Havørreden er mest aktiv ved vandtemperaturer mellem 8–13 grader. Om foråret trækker sultne fisk ud fra fjordene og æder sig fede i tanglopper, rejer og børsteorm. Om efteråret er fiskene større, for de skal være klar til at gyde.</p>
       </div>
 
       <AuthorProfile
@@ -262,7 +261,7 @@ const about = [
       <SeasonCalendar
         species="Havørred"
         seasons={havorredSeasons}
-        note="Højsæson i april–maj og igen i oktober. Fredning fra 16. november til 15. januar for gydende fisk i ferskvand."
+        note="Højsæson i april–maj og igen i oktober. Farvede fisk er fredet på kysten fra 16. november til 15. januar."
       />
 
       <DidYouKnow>
@@ -271,265 +270,267 @@ const about = [
 
       <DifficultyMeter value={70} />
 
+      <article class="article article--top">
+        <section class="year-bands" aria-labelledby="yb-heading">
+          <header class="yb-header">
+            <span class="yb-eyebrow">Måned for måned</span>
+            <h2 id="yb-heading" class="yb-title">Hvornår vil du fiske havørred?</h2>
+            <p class="yb-lead">Vælg en måned, og læs, hvor fisken står, og hvad du skal kaste.</p>
+          </header>
+
+          <div class="yb-band yb-vinter">
+            <div class="yb-head">
+              <span class="yb-season">Vinter</span>
+              <span class="yb-months">Dec – Feb</span>
+            </div>
+            <ul class="yb-grid" role="list">
+              <li class="yb-tile yb-tile--guide">
+                <a href="/guide-til-fisk/havorredfiskeri/havorredfiskeri-vinter/">
+                  <span class="yb-num">✦</span>
+                  <span class="yb-name">Vinterguide</span>
+                  <span class="yb-hook">Strategien for hele sæsonen</span>
+                </a>
+              </li>
+              <li class="yb-tile">
+                <a href="/guide-til-fisk/havorredfiskeri/havorredfiskeri-december/">
+                  <span class="yb-num">12</span>
+                  <span class="yb-name">December</span>
+                  <span class="yb-hook">Vinterkulden begynder</span>
+                </a>
+              </li>
+              <li class="yb-tile">
+                <a href="/guide-til-fisk/havorredfiskeri/havorredfiskeri-januar/">
+                  <span class="yb-num">01</span>
+                  <span class="yb-name">Januar</span>
+                  <span class="yb-hook">Overspringere i fjorde</span>
+                </a>
+              </li>
+              <li class="yb-tile">
+                <a href="/guide-til-fisk/havorredfiskeri/havorredfiskeri-februar/">
+                  <span class="yb-num">02</span>
+                  <span class="yb-name">Februar</span>
+                  <span class="yb-hook">Vinterens sidste måned</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <div class="yb-band yb-foraar">
+            <div class="yb-head">
+              <span class="yb-season">Forår</span>
+              <span class="yb-months">Mar – Maj</span>
+            </div>
+            <ul class="yb-grid" role="list">
+              <li class="yb-tile">
+                <a href="/guide-til-fisk/havorredfiskeri/havorredfiskeri-marts/">
+                  <span class="yb-num">03</span>
+                  <span class="yb-name">Marts</span>
+                  <span class="yb-hook">Forårets første hug</span>
+                </a>
+              </li>
+              <li class="yb-tile">
+                <a href="/guide-til-fisk/havorredfiskeri/havorredfiskeri-april/">
+                  <span class="yb-num">04</span>
+                  <span class="yb-name">April</span>
+                  <span class="yb-hook">Tobis-trækket starter</span>
+                </a>
+              </li>
+              <li class="yb-tile">
+                <a href="/guide-til-fisk/havorredfiskeri/havorredfiskeri-maj/">
+                  <span class="yb-num">05</span>
+                  <span class="yb-name">Maj</span>
+                  <span class="yb-hook">Sølvkystens topmåned</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <div class="yb-band yb-sommer">
+            <div class="yb-head">
+              <span class="yb-season">Sommer</span>
+              <span class="yb-months">Jun – Aug</span>
+            </div>
+            <ul class="yb-grid" role="list">
+              <li class="yb-tile">
+                <a href="/guide-til-fisk/havorredfiskeri/havorredfiskeri-juni/">
+                  <span class="yb-num">06</span>
+                  <span class="yb-name">Juni</span>
+                  <span class="yb-hook">Overgang til sommer</span>
+                </a>
+              </li>
+              <li class="yb-tile">
+                <a href="/guide-til-fisk/havorredfiskeri/havorredfiskeri-juli/">
+                  <span class="yb-num">07</span>
+                  <span class="yb-name">Juli</span>
+                  <span class="yb-hook">Natfiskeriets måned</span>
+                </a>
+              </li>
+              <li class="yb-tile">
+                <a href="/guide-til-fisk/havorredfiskeri/havorredfiskeri-august/">
+                  <span class="yb-num">08</span>
+                  <span class="yb-name">August</span>
+                  <span class="yb-hook">Sommerens sidste nætter</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <div class="yb-band yb-efteraar">
+            <div class="yb-head">
+              <span class="yb-season">Efterår</span>
+              <span class="yb-months">Sep – Nov</span>
+            </div>
+            <ul class="yb-grid" role="list">
+              <li class="yb-tile">
+                <a href="/guide-til-fisk/havorredfiskeri/havorredfiskeri-september/">
+                  <span class="yb-num">09</span>
+                  <span class="yb-name">September</span>
+                  <span class="yb-hook">Sølvjagten vågner igen</span>
+                </a>
+              </li>
+              <li class="yb-tile">
+                <a href="/guide-til-fisk/havorredfiskeri/havorredfiskeri-oktober/">
+                  <span class="yb-num">10</span>
+                  <span class="yb-name">Oktober</span>
+                  <span class="yb-hook">Højsæson — store fisk</span>
+                </a>
+              </li>
+              <li class="yb-tile">
+                <a href="/guide-til-fisk/havorredfiskeri/havorredfiskeri-november/">
+                  <span class="yb-num">11</span>
+                  <span class="yb-name">November</span>
+                  <span class="yb-hook">Sæsonens stille kapitel</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </section>
+
+        <div class="agn-finder" id="agn-finder">
+          <div class="af-top">
+            <span class="af-eyebrow">Sæson-vælger</span>
+            <h2 class="af-title">Hvad skal du kaste på hver årstid?</h2>
+          </div>
+
+          <div class="af-tabs" role="tablist" aria-label="Vælg sæson">
+            {agnFinderItems.map((f, i) => (
+              <button type="button" class={`af-tab ${i === 0 ? 'is-active' : ''}`} data-key={f.key} role="tab" aria-selected={i === 0 ? 'true' : 'false'}>{f.label}</button>
+            ))}
+          </div>
+
+          <div class="af-specs" id="af-specs">
+            <div class="af-spec"><span class="af-spec-label">Agn</span><span class="af-spec-value" id="af-bait">{agnFinderItems[0].bait}</span></div>
+            <div class="af-spec"><span class="af-spec-label">Farve</span><span class="af-spec-value" id="af-color">{agnFinderItems[0].color}</span></div>
+            <div class="af-spec"><span class="af-spec-label">Bedste tid</span><span class="af-spec-value" id="af-time">{agnFinderItems[0].time}</span></div>
+            <div class="af-spec"><span class="af-spec-label">Teknik</span><span class="af-spec-value" id="af-technique">{agnFinderItems[0].technique}</span></div>
+          </div>
+
+          <p class="af-note" id="af-note">{agnFinderItems[0].note}</p>
+
+          <div class="af-products">
+            {agnFinderItems.map((f, i) => (
+              <article class={`af-product ${i === 0 ? 'is-active' : ''}`} data-key={f.key}>
+                <a class="af-prod-img" href={f.product.url} target="_blank" rel="sponsored noopener" tabindex="-1" aria-hidden="true">
+                  <img src={f.product.image} alt={f.product.name} loading="lazy" width="120" height="120" />
+                </a>
+                <div class="af-prod-body">
+                  <span class="af-prod-badge">{f.badge}</span>
+                  <p class="af-prod-brand">{f.product.brand}</p>
+                  <h4 class="af-prod-name"><a href={f.product.url} target="_blank" rel="sponsored noopener">{f.product.name}</a></h4>
+                  <div class="af-prod-buy">
+                    <span class="af-prod-price">{formatPrice(f.product.price)} <span class="af-prod-cur">kr</span></span>
+                    <a class="af-prod-cta" href={f.product.url} target="_blank" rel="sponsored noopener">
+                      <span>Se hos Fiskegrej</span>
+                      <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                    </a>
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+
+        <script define:vars={{ agnData: agnFinder }}>
+          (function () {
+            const root = document.getElementById('agn-finder');
+            if (!root) return;
+
+            const byKey = {};
+            agnData.forEach((f) => { byKey[f.key] = f; });
+
+            const els = {
+              bait: document.getElementById('af-bait'),
+              color: document.getElementById('af-color'),
+              time: document.getElementById('af-time'),
+              technique: document.getElementById('af-technique'),
+              note: document.getElementById('af-note'),
+            };
+            const specs = document.getElementById('af-specs');
+            const tabs = root.querySelectorAll('.af-tab');
+            const products = root.querySelectorAll('.af-product');
+
+            tabs.forEach(function (btn) {
+              btn.addEventListener('click', function () {
+                const key = btn.getAttribute('data-key');
+                const d = byKey[key];
+                if (!d) return;
+
+                tabs.forEach((b) => { b.classList.remove('is-active'); b.setAttribute('aria-selected', 'false'); });
+                btn.classList.add('is-active');
+                btn.setAttribute('aria-selected', 'true');
+
+                els.bait.textContent = d.bait;
+                els.color.textContent = d.color;
+                els.time.textContent = d.time;
+                els.technique.textContent = d.technique;
+                els.note.textContent = d.note;
+
+                products.forEach((p) => p.classList.toggle('is-active', p.getAttribute('data-key') === key));
+
+                specs.classList.remove('af-flash');
+                void specs.offsetWidth;
+                specs.classList.add('af-flash');
+              });
+            });
+          })();
+        </script>
+      </article>
+
       <article class="article">
         <h2>Hvad er en havørred?</h2>
-        <p>Havørreden er en spændende del af lakseslægten, der lever i de danske have, men gyder i små åer og bække inde i landet. Selvom fisken tilbringer størstedelen af sit liv i saltvand, bliver den nemlig født i ferskvand. Når havørreden efter 1–3 år forlader ferskvandet, gennemgår den en proces kaldet smoltifikation, der gør den i stand til at skifte mellem salt- og ferskvand.</p>
+        <p>Havørred og bækørred er samme art. Havørreden er født i et vandløb, lever der i et til fem år og trækker så ud i havet for at æde sig stor. Når den skal gyde, svømmer den tilbage til åen, og imens skifter den farve fra sølvblank til brunlig.</p>
+        <p>Den findes langs næsten hele den danske kyst, og den kæmper hårdt på krogen. Fiskerne har egne navne til den, alt efter hvor den er i livet: grønlænder, overspringer og nedfaldsfisk. Dem kan du lære at kende i guiden til <a href="/guide-til-fisk/havorredfiskeri/havorredtyper/">havørredtyper</a>.</p>
 
-        <p>Omkring september, når gydesæsonen for alvor begynder, trækker havørrederne op i selv de mindste vandløb. Dog kan de største eksemplarer starte vandringen allerede i juni–juli. Under gydning ændrer ørreden farve fra sølvblank til en mere brunlig nuance. Kendskab til denne <strong>livscyklus</strong> — hvornår og hvor havørreden befinder sig — er afgørende for at få succes med havørredfiskeri og øger dine chancer for at lande den næste store fangst.</p>
-
-        <p>Havørreden er nærmest nationalklenodie i lystfiskerkredse — og det er ikke uden grund. For det første er den udbredt langs stort set hele den danske kystlinje, så du behøver ikke en dyr udenlandsrejse for at få chancen for et solidt hug. Derudover er havørreden kendt for sin kampvilje; så snart den mærker krogen, giver den alt, hvad den har i sig, hvilket gør fighten både underholdende og udfordrende. Endelig er den også en delikatesse i køkkenet, så hvis du skulle være så heldig at lande en, kan den nemt forvandles til et velsmagende måltid. Kombinér det med fine naturoplevelser og ro ved kysten, og du har opskriften på en af de mest elskede fangster i Danmark.</p>
-
-        <figure class="full-bleed">
-          <img src="/images/kyst_fiskeri.jpg" alt="Dansk kystlinje med leopardbund og åbent vand — klassisk havørredterræn" width="1920" height="713" loading="lazy" />
-          <figcaption>Den danske kyst — tusindvis af kilometer med åbent vand, tang og rev hvor havørreden trækker.</figcaption>
-        </figure>
-
-        <h2>Hvordan fanger jeg havørreder?</h2>
-        <p>Når jeg står ved vandkanten, er mit valg af grej aldrig tilfældigt; det handler om at læse dagens forhold. Min erfaring er, at <a href="/fiskeguide/fluefiskeri/"><strong>fluefiskeriet</strong></a> er mit absolutte es i ærmet på de spejlblanke dage, hvor vandet i fjorden er glasklart. Her har jeg tit oplevet, at havørreden er ekstremt sky, og en let præsentation af en lille flue kan være det eneste, der ikke skræmmer den. Omvendt griber jeg altid ud efter <strong>spinnestangen</strong>, når vestenvinden pisker, og jeg har brug for at dække kilometer efter kilometer af den åbne kyst effektivt for at finde de aktive fisk, der gemmer sig i bølgerne.</p>
+        <h2>Hvordan fanger du havørred?</h2>
+        <p>De fleste starter med <a href="/guide-til-fisk/havorredfiskeri/spinnefiskeri-havorred/">spinnefiskeri</a>. Med et blink på 12-20 gram når du langt ud, og du kan fiske en lang strækning på en formiddag. Jeg tager altid spinnestangen, når vestenvinden står ind på kysten. På stille dage med klart vand i fjorden bruger jeg hellere <a href="/fiskeguide/fluefiskeri/">flue</a>. Fisken er sky dér, og en lille flue lander blødt.</p>
 
         <figure class="own-photo wide">
           <img src="/images/havorred_aldin_kyst_1.jpg" alt="Blank havørred på sten og tang ved kysten med et slankt rødt og hvidt blink ved siden af" width="1280" height="960" loading="lazy" />
           <figcaption>Min havørred fra kysten 17. april 2021, med blinket ved siden af.</figcaption>
         </figure>
 
-        <p>Uanset om jeg kaster med flue eller spinner, har jeg lært på den hårde måde, at ensformighed er fiskerens værste fjende. Jeg har mistet talrige fisk ved bare at dreje hjulet monotont ind. I dag fisker jeg altid med en "urolig" hånd; jeg elsker at lade mit blink pulsere ved en langsom indspinning, der til forveksling ligner en såret byttefisk, eller provokere de aggressive fisk med høj fart og kontante ryk. I min flueæske skifter jeg tit mellem alt fra diskrete rejearmitationer til store streamers, alt efter hvad jeg ser af liv i vandet og hvordan lyset falder.</p>
+        <p>Spin ikke ind i samme fart hele tiden. Jeg har mistet mange fisk på den måde. Lav et stop hver tredje til femte meter, så blinket falder et øjeblik. De fleste hug kommer lige dér. Prøv også med et par hurtige ryk, hvis der ikke sker noget.</p>
+        <p>Mine bedste ture har været tidligt om morgenen og sent om aftenen, hvor fisken trækker helt ind på det lave vand. Om sommeren er natten bedst, og det har jeg skrevet om i guiden til <a href="/guide-til-fisk/havorredfiskeri/natfiskeri-efter-havorred/">natfiskeri</a>.</p>
 
-        <p>Noget af det vigtigste, jeg har taget med mig gennem årene, er respekten for timingen. Jeg har haft mine mest magiske oplevelser i de helt tidlige morgentimer, hvor dampen stiger fra vandet, eller i de sene aftener, hvor lyset svinder. Det er her, jeg ofte ser havørreden smide sin forsigtighed og trække helt ind på det lave vand for at jage — ofte så tæt på land, at man næsten kan røre dem. Herunder går jeg endnu mere i dybden med mine specifikke teknikker, så du kan finde ud af, hvilken vej der fører dig til din næste drømmefangst.</p>
+        <h2>Hvor finder du havørreden?</h2>
+        <p>Kig efter noget, der bryder en ensformig strækning: tang og sten på sandbund, en dyb rende tæt på land, et hul i en revle eller en odde. Fisk vandet tæt på bredden, før du går ud i det, for fisken står tit tættere på, end man tror. I guiden <a href="/guide-til-fisk/havorredfiskeri/laes-kysten/">Læs kysten</a> viser jeg, hvordan du finder de steder på kortet hjemmefra.</p>
 
-        <h2>Hvor finder man havørreden?</h2>
-        <p>Når du leder efter havørreden, er nøglen at kende dens foretrukne gemmesteder langs kyst og i fjord. Med denne viden, får du det meget nemmere med at fange havørreder. Men hvis der er EN ting du skal tage med fra dette afsnit, så er det <strong>"Kig efter noget som bryder den monotone strækning"</strong>. Havørreden trækker langs kysten, men det er strukturer som er lidt anderledes, som tiltrækker havørreden.</p>
-
-        <p>Havørreden trives typisk i områder, hvor havbunden byder på et rigt miljø, der giver både føde og skjul. Kig efter kyststrækninger med store mængder <strong>tang</strong> og <strong>ålegræs</strong> — det er ideelle levesteder, da disse planter tiltrækker småfisk og krebsdyr, som havørreden jager.</p>
-
-        <p>I fjorde og langs kyster er <strong>leopardbund</strong>, <strong>rev og revler</strong> også meget populære blandt havørreder. Disse områder giver naturlige skjulesteder, og klippens struktur skaber strømfald og dybdeforskelle, som tiltrækker både fisk og fødeemner.</p>
-
-        <TipBox>
-          <p>Når jeg går en ny kyststrækning, leder jeg <strong>først</strong> efter <em>"unormaliteter"</em> i bundforholdene, før jeg overhovedet tager stangen frem. Et enkelt mørkt tangbælte midt i et lyst sandområde, en revle der bryder bølgen, eller et stenrev der stikker frem ved lavvande — det er dér, fiskene står. Bruger jeg 10 minutter på at læse pladsen først, sparer jeg en time på blindt fiskeri. Vil du øve dig hjemmefra, har jeg lavet <a href="/guide-til-fisk/havorredfiskeri/kystverden/">Kystverden</a>, et interaktivt billede af en havørredkyst, hvor du kan zoome ind på revler, tangbælter og stenrev.</p>
-        </TipBox>
-
-        <div class="figure-pair">
-          <figure class="art-figure art-figure--wide">
-            <button
-              type="button"
-              class="zoom-trigger"
-              data-src="/images/Hero_leopardbund-min.jpg"
-              data-caption="Leopardbund"
-              aria-label="Forstør billede: Leopardbund"
-            >
-              <img src="/images/Hero_leopardbund-min.jpg" alt="Leopardbund — sandbund brudt op af mørke tang- og stenpartier set fra luften" width="1920" height="656" loading="lazy" />
-              <span class="zoom-hint" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <circle cx="11" cy="11" r="7" />
-                  <path d="M21 21l-4.3-4.3" />
-                  <path d="M11 8v6M8 11h6" />
-                </svg>
-              </span>
-            </button>
-            <figcaption>Leopardbund</figcaption>
-          </figure>
-          <figure class="art-figure art-figure--wide">
-            <button
-              type="button"
-              class="zoom-trigger"
-              data-src="/images/Hero_revle_markeret.jpg"
-              data-caption="Revler"
-              aria-label="Forstør billede: Revler"
-            >
-              <img src="/images/Hero_revle_markeret.jpg" alt="Revler langs kysten — markerede sandrygge der dykker mod dybere vand" width="1920" height="656" loading="lazy" />
-              <span class="zoom-hint" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <circle cx="11" cy="11" r="7" />
-                  <path d="M21 21l-4.3-4.3" />
-                  <path d="M11 8v6M8 11h6" />
-                </svg>
-              </span>
-            </button>
-            <figcaption>Revler</figcaption>
-          </figure>
-        </div>
-
-        <TipBox>
-          <p>Noget jeg lærte på den hårde måde: <strong>fisk altid det vandtætte område tæt på bredden, inden du vorder dig ud på dybere vand.</strong> Mange nye fiskere vander straks ud og kaster langt ud — men havørreden holder sig meget tættere på land, end de fleste regner med. Den strækning du netop vadede roligt igennem? Den holdt måske en fisk. Gå stille ind, kast parallelt med bredden de første mange kast, og arbejd dig gradvist ud.</p>
-        </TipBox>
-
-        <p>En anden god idé er at fokusere på overgangen mellem dyb- og lavvandede områder — her mødes forskellige typer af bundforhold som tangskove, ålegræsenge og rev. Denne variation tiltrækker et rigt dyreliv og dermed også havørreder, som følger efter byttet. Vigtigst er det at observere vandforholdene; havørreder foretrækker ofte steder med moderat strøm, hvor der er tilstrækkelig ilt og føde, men hvor de samtidig kan stille sig i dække fra rovdyr.</p>
-
-        <p>Ved at have øje for disse naturlige hotspots øger du dine chancer for at møde havørreden — og få den spændende kamp, du drømmer om. Uanset om du står ved kystens brede strande eller padler ud i fjordens dybere farvande, er kendskab til havørredens foretrukne skjulested guld værd for enhver passioneret fisker.</p>
-
-        <figure class="art-figure art-figure--wide">
-          <img src="/images/Hero_pynt.jpg" alt="Odde der stikker ud i Mariager Fjord — typisk struktur som tiltrækker patruljerende havørred" width="1920" height="656" loading="lazy" />
-          <figcaption>En odde i Mariagerfjord</figcaption>
-        </figure>
-
-        <h2>Hvilke værktøjer bruger jeg til at finde gode fiskepladser?</h2>
-        <p>Jeg plejer at sige, at 80 % af fiskeriet foregår hjemme ved køkkenbordet, før jeg overhovedet har fået waders på. Hvis du bare kører blindt ned til kysten, overlader du alt for meget til tilfældighederne. Jeg bruger personligt tre værktøjer hver eneste gang, jeg planlægger en tur. De hjælper mig med at læse bunden og forstå forholdene, før jeg overhovedet har set vandet.</p>
-
-        <h3>1. Google Maps (Satellit-visningen er din bedste ven)</h3>
-        <p>Det her er mit udgangspunkt. Jeg bruger satellitbillederne til at lede efter den berømte <strong>leopardbund</strong>. Jeg kigger efter de mørke partier (tang, sten og muslingebanker) mod den lyse sandbund.</p>
+        <h3>Fem pladser på Sjælland</h3>
         <ul>
-          <li><strong>Mit tip:</strong> Brug det også til at tjekke logistikken. Er der en parkeringsplads i nærheden? Kan man overhovedet komme ned til vandet uden at gå gennem nogens baghave? Det har sparet mig for mange frustrationer (og kilometer i benene).</li>
+          <li><strong>Kyndbyværket, Isefjorden:</strong> varieret bund og stærk strøm. Vandet er ofte lidt varmere, så den er god i de kolde måneder.</li>
+          <li><strong>Salvadparken, Roskilde Fjord:</strong> lavt vand med render og badekar. Tag waders på.</li>
+          <li><strong>Udsholt, Nordkysten:</strong> leopardbund og bølger fra Kattegat. Her skal du gå langt.</li>
+          <li><strong>Bøgeskoven, Stevns:</strong> store sten, blæretang og dybt vand tæt på land.</li>
+          <li><strong>Køge Sønakke:</strong> små rev og sten. God, når vinden har rørt op i vandet.</li>
         </ul>
+        <p>I Jylland kan du starte ved Vejle Fjord, hvor Rosenvold ligger på nordsiden og Trelde Næs på sydsiden. Trelde Næs fisker bedst i sydvestenvind.</p>
 
-        <h3>2. FCOO (Når det skal være nørdet og effektivt)</h3>
-        <p><a href="https://www.fcoo.dk/" target="_blank" rel="noopener">FCOO.dk</a> (Forsvarets Center for Operativ Oceanografi) er måske ikke det smukkeste site, men det er det vigtigste. Her tjekker jeg <strong>vandstand, strøm og temperatur</strong>.</p>
-        <ul>
-          <li><strong>Min erfaring:</strong> Hvis jeg ser, at vandstanden stiger hurtigt (højvande på vej ind), så ved jeg, at der ofte kommer gang i havørrederne. Jeg tjekker også saltholdigheden i de kolde måneder — finder jeg et spot med lidt lavere saltholdighed i en fjord, er chancen for en vinterfisk langt større.</li>
-        </ul>
+        <h2>Hvilket grej skal du bruge?</h2>
+        <p>En spinnestang på 9 til 10 fod med kastevægt 10-40 gram, et hjul i str. 2500-3000 og fletline på 0,12-0,15 mm. Jeg binder selv 60-70 cm fluorocarbon på 0,25 mm for enden. De fleste blink i min æske er gennemløbere.</p>
+        <p>Hele listen med stang, hjul, line, farver og pakkeliste finder du i guiden til <a href="/guide-til-fisk/havorredfiskeri/grej-til-havorred/">grej til havørred</a>.</p>
 
-        <h3>3. Skråfoto — Mit "hemmelige" våben</h3>
-        <p>Hvis du virkelig vil være på forkant, så skal du bruge Skråfoto. Hvor Google Maps kigger direkte ned, ser Skråfoto kysten fra siden i en vinkel.</p>
-        <ul>
-          <li><strong>Hvorfor det virker:</strong> Det gør det meget nemmere at se, hvor dybt vandet egentlig er, og hvordan revler og store sten ligger placeret i forhold til land. Jeg bruger det ofte til at spotte de "badekar" (dybe render tæt på land), som havørreden elsker at patruljere i, men som kan være svære at se på et fladt kort.</li>
-        </ul>
-
-        <h2>Hvor er de 5 bedste havørred-spots på Sjælland?</h2>
-        <p>Jeg har fisket Sjælland tyndt, og selvom der er mange gode spots, vender jeg altid tilbage til disse fem. Ikke fordi de nødvendigvis er 'hemmelige', men fordi jeg ved præcis, hvordan de skal fiskes.</p>
-
-        <p>Det kan være en jungle at finde de helt rigtige pladser, når man står med stangen i hånden og bare gerne vil mærke det famøse hug. Sjælland er omgivet af fantastisk kystvand, og selvom der findes hundredvis af gode stræk, så er der nogle klassikere, du ikke må snyde dig selv for.</p>
-
-        <p>Her er 5 vidt forskellige pladser, der dækker alt fra fjord til åben kyst, og som alle har kastet store fisk af sig gennem tiden:</p>
-
-        <figure class="art-figure art-figure--banner">
-          <img src="/images/havoerred_isefjorden.jpg" alt="Stille morgen ved Isefjorden med tang og rolig vandflade — typisk havørred-kulisse" width="1640" height="300" loading="lazy" />
-          <figcaption>Stille morgen ved Isefjorden — Kyndbyværket er én af de klassikere, jeg vender tilbage til.</figcaption>
-        </figure>
-
-        <ul>
-          <li><strong>Kyndbyværket (Isefjorden):</strong> En ægte klassiker, når vi taler fjordfiskeri. Området ved værket er kendt for sit ofte lidt varmere vand og stærke strømforhold, hvilket virker som en magnet på havørrederne — især i de kolde måneder. Bunden er varieret, og du kan ofte finde fiskene helt tæt under land.</li>
-          <li><strong>Salvadparken (Roskilde Fjord):</strong> Roskilde Fjord er en perle, og Salvadparken er et genialt udgangspunkt. Her finder du lavt vand med masser af "badekar" og render, hvor fiskene elsker at patruljere. Det er en plads, hvor vaders er et must, og hvor du virkelig kan opleve det intense pürsch-fiskeri på lavt vand.</li>
-          <li><strong>Udsholt (Nordkysten):</strong> Vil du mærke bølgeskvulp og åbne vidder? Så tag til Nordkysten. Udsholt Strand byder på klassisk "leopardbund" — altså et mix af sand, sten og tangbuske — som er det perfekte spisekammer for havørreden. Det er en plads, der kræver, at du bevæger dig, men belønningen er ofte flotte, blanke fisk direkte fra Kattegat.</li>
-          <li><strong>Bøgeskoven (Stevns):</strong> Fiskeri ved Stevns er en naturoplevelse i særklasse med klinten i baggrunden. Ved Bøgeskoven finder du store sten, blæretang og dybere vand tæt på kysten. Det er en plads, der lugter langt væk af storørred, og hvor du ofte kan fange fisk, der trækker langs kysten på jagt efter tobis.</li>
-          <li><strong>Køge Sønakke:</strong> Lidt syd for Køge finder du dette spændende stræk. Her er bunden utrolig varieret med små rev og sten, der bryder vandet. Det er et område, der holder fisk året rundt, og som især kan være gavmildt, når vinden har rørt lidt op i vandet og gjort ørrederne mindre sky.</li>
-        </ul>
-
-        <p>Sjælland er langt fra det hele billede. På <strong>Vejle Fjord</strong> ligger fiskepladserne som perler på en snor langs begge sider — <strong>Rosenvold</strong> på nordsiden er et solidt helårssted, mens <strong>Trelde Næs</strong> på sydsiden fisker bedst i sydvestlig vind. På <strong>vestkysten</strong> af Jylland er <strong>Rubjerg Knude</strong> en helårsplads med bedst fiskeri om sommeren i østenvind. Bor du i Jylland, er det lige så oplagte steder at starte som Sjællands klassikere.</p>
-      </article>
-
-      <article class="article">
-        <h2>Hvilket fiskegrej skal jeg bruge til havørred?</h2>
-        <p>Når du kaster dig ud i jagten på havørred, er det essentielt at have det rette fiskegrej ved hånden. I dette afsnit guider vi dig gennem to hovedkategorier af udstyr — spinnestang og fluestang — som hver især har deres fordele afhængigt af fiskeform og forhold. Samtidig dykker vi ned i agnvalg med anbefalinger til både fluer og blink, så du er godt rustet til at tilpasse din tilgang til havørredens skiftende vaner og miljøer. Med det rette grej og den rette viden øger du dine chancer markant for den næste store fangst.</p>
-
-        <h3>Spinnestang til havørredfiskeri</h3>
-        <p>En god spinnestang er hjørnestenen i spinnefiskeriet efter havørred. Vælg en let til medium kraftig stang i længden 2,4–3,0 meter, der giver dig både rækkevidde og præcision i kastet. En fleksibel spinnestang føles behagelig i hånden og hjælper dig med at mærke selv de mindste nap. Kombiner den med et robust hjul og en slidstærk line, så du er godt rustet til både at kaste lette blink og håndtere den kraftfulde kamp, når havørreden tager agnen.</p>
-
-        <Affiliate
-          productId="72576"
-          note="Designet og testet af danske havørredeksperter — en af de bedste kyststænger på markedet, hvis du fisker meget og vil have grej, der holder i mange sæsoner."
-        />
-
-        <h3>Blink &amp; Gennemløbere: Hvad skal der egentlig i æsken?</h3>
-        <p>Lad os være ærlige: Du kan købe dig fattig i grejbutikkernes endeløse vægge af farverigt metal. Men efter tusindvis af kast på de danske kyster lærer man én ting: Det handler ikke om at have mest, men om at have det rigtige.</p>
-        <p>Havørreden er en opportunist, men den er ikke dum. Dit agn skal ikke bare ligne mad — det skal opføre sig som mad. Her er min destillerede erfaring om, hvad der virker, når du står derude i bølgen blå.</p>
-
-        <h3>Gennemløberen: Den moderne "Game Changer"</h3>
-        <p>Hvis du kigger i min grejæske i dag, består 80% af indholdet af gennemløbsblink (inline lures). Hvorfor? Fordi de løser det største problem ved traditionelle blink: <strong>Hægtningseffekten</strong>.</p>
-        <p>Når en havørred ruller i overfladen eller springer fri af vandet, bruger den ofte vægten fra et fastmonteret blink som en brækstang til at slå krogen af. Med en gennemløber glider blinket op ad linen, væk fra fisken, og du mister markant færre drømmefisk.</p>
-
-        <p><strong>Mine personlige favoritter til gennemløb:</strong></p>
-        <ul>
-          <li><strong>Savage Gear Line Thru Sandeel:</strong> Når fiskene jager tobis på distancen. Den kaster som et projektil, og dens s-kurve gang i vandet er dødelig. Jeg bruger den især på åben kyst, hvor jeg skal dække meget vand.</li>
-          <li><strong>OGP Snurrebassen / Westin D360:</strong> Disse brede agn roterer vildt om deres egen akse ved spinstop. Det er medicinen til de dage, hvor fiskene skal tirres til hug, eller når du fisker langsomt over lavt vand i fjorden.</li>
-          <li><strong>Kinetic Møn / Westin Salty:</strong> Det klassiske valg. De har en stabil gang og er nemme at fiske for alle.</li>
-        </ul>
-
-        <Affiliate
-          productId="44371"
-          image="/images/sandeel_preview.jpg"
-          photo={true}
-          note="Min go-to gennemløber, når jeg skal dække meget vand på åben kyst. Den kaster som et projektil og imiterer en flygtende tobis præcist nok til at få selv mistroiske fisk til at hugge."
-        />
-
-        <h3>Det Klassiske Blink: Glem dem ikke</h3>
-        <p>Selvom gennemløbere dominerer, har det klassiske blink stadig sin berettigelse. De har typisk en mere aggressiv gang, som kan være nødvendig for at vække en sløv vinterfisk.</p>
-        <p>Et blink som <strong>Hansen Stripper</strong> eller den gamle <strong>Møresilda</strong> er fast inventar hos mig, når vandet er oprørt. Stripperens unikke evne til at "slå med røven" og rotere ved spinstop (selvom den er fastmonteret) har reddet mange nulture for mig.</p>
-
-        <p>Du behøver ikke 50 farver. Du behøver tre kategorier:</p>
-        <ul>
-          <li><strong>"Tobis-farver" (Grøn/Sølv, Blå/Sølv, Natur):</strong> Dit standardvalg 90% af tiden i klart vand. Det ligner det, de spiser. Punktum.</li>
-          <li><strong>"Reje/Kutling-farver" (Kobber, Brun, Mat hvid):</strong> Uundværlige i fjorden eller over mørk bund (tangbælter). Kobberblink har en evne til at fange lyset på grå dage, som intet andet kan.</li>
-          <li><strong>"Provokations-farver" (Hvid/Pink, Fluorescerende Orange/Gul):</strong> Når vandet er under 6 grader koldt, eller sigtbarheden er lig nul. Her handler det ikke om mad, men om aggression. En skrigende pink gennemløber i februar er en klassiker af en grund.</li>
-        </ul>
-
-        <Affiliate
-          productId="56756"
-          note="En 29-kroners klassiker, der har reddet flere af mine ture end jeg kan tælle. Stripperens uregelmæssige gang og evne til at rotere ved spinstop gør den uimodståelig — især når vinden har rørt vandet op."
-        />
-
-        <h3>Pro-Tip: Spinstoppet er din bedste ven</h3>
-        <p>Uanset om du vælger blink eller gennemløber, så husk: En havørred hugger sjældent, mens du bare spinner ind. Den hugger, når agnen mister fart og daler/roterer. Det imiterer en syg fisk eller reje.</p>
-        <p><strong>Tommelfingerregel:</strong> Lav et spinstop (pause i indspinningen) hver 3–5 meter. De fleste hug falder præcis i det sekund, du stopper hjulet. Er der meget skidt i vandet, eller vil du prøve noget andet, kan et <strong>jig</strong> (blyhoved med gummifisk) fiskes med samme princip — lad det synke til bunden mellem hvert ryk, så det efterligner en skadet fisk.</p>
-        <p>Personligt har jeg 20 blink med, når jeg skal ud og fiske havørred med spinnestangen. Ca. 15 er gennemløbs blink, hvoraf de fleste er Sandeels. Det er bare det, som fungerer for mig.</p>
-        <p>Prøv dig frem, vælg de blink DU tror på, så skal der nok komme fisk i nettet.</p>
-
-        <figure class="art-figure">
-          <img src="/images/havorred_closeup.png" alt="Nyfanget sølvblank havørred på våde strandsten med blink i munden" width="1280" height="720" loading="lazy" />
-          <figcaption>En blank havørred med løse skæl — en fisk du må tage med hjem hele året.</figcaption>
-        </figure>
-
-        <h3>Fluestang til havørredfiskeri</h3>
-        <p>Fluefiskeri efter havørred har i mange år været en fiskeform, som har været populær i Danmark og i udlandet. Der er flere grunde til, at netop fluefiskeri er så populært, men de to største grunde hertil er særligt, den lette fluefiskestang og fluerne man fisker med. Fluestængerne er meget fleksible og lette, hvilken giver fiskeren en helt utrolig "fight" med fisken, som man ikke får nogen steder. Den anden grund til at fluefiskeri er så populært, er de fluer man fisker med. Fluerne er noget af det mest naturtro agn, man kan fiske med, og derfor er fiskene vilde med det. Desuden kan fluerne variere så meget, at de kan dække næsten alle af havørredens fødeemner. Rejer, børsteorm, hundestejler og meget mere findes i flueudgaver, og derfor kan man finde fluer, der kan dække hele årets fiskeri.</p>
-
-        <p>Fluerne kan desuden præsenteres og indtages på en mere naturlig måde, hvilken kan give flere fisk for de erfarne fluefiskere. Med flue kan du desuden fiske over lavt vand og vand, hvor der kan være tang og lignende som kan give udfordringer for spinfiskere.</p>
-
-        <Affiliate
-          productId="62370"
-          note="Bygget specifikt til kystfiskeri og lange kast — kraftfuld progressiv aktion, hårdt forkromede slangeringe og titanium-skæring, så salt og sand ikke slider den ned. Min foretrukne flugestang, når jeg fisker en hel dag på åben kyst."
-        />
-
-        <h2>Hvad skal du have med til havørredfiskeri på kysten?</h2>
-        <p>Kystfiskeri straffes hurtigt, hvis du har glemt noget vigtigt. Jeg har selv stået og målt en fisk med tommelfingeren, fordi målebåndet lå hjemme — og en gang måtte jeg sætte en fin fisk i klemt i en krog, fordi nettet var i bilen. Her er min pakkeliste, som den ser ud i dag:</p>
-
-        <h3>Stang, hjul og agn</h3>
-        <ul>
-          <li><strong>Spinnestang</strong> — 9–10 fod, kastevægt 10–40 g (eller fluestang #5–7 til fluefiskeri)</li>
-          <li><strong>Hjul</strong> — størrelse 2500–3000 med godt drag</li>
-          <li><strong>Snøre og forfang</strong> — fletline 0,12–0,17 mm + fluorocarbon forfang 0,25–0,30 mm (1–1,5 m)</li>
-          <li><strong>Agn</strong> — et udvalg af gennemløbere, blink og fluer i naturlige og stærke farver</li>
-          <li><strong>Ekstra krogringe og split rings</strong> — lette at miste, dyrere at undvære</li>
-        </ul>
-
-        <h3>Beklædning</h3>
-        <ul>
-          <li><strong>Waders og vadestøvler</strong> — åndbare waders er komfortable; filtede såler giver godt greb på glatte sten</li>
-          <li><strong>Vandtæt jakke</strong> — vejret ved kysten skifter hurtigt</li>
-          <li><strong>Varm basislager</strong> — tidlig morgen ved kysten kan overraske, selv om sommeren</li>
-          <li><strong>Polaroidbriller</strong> — fjerner gjenskinnet fra vandoverfladen og lader dig se bunden, struktur og fisk</li>
-        </ul>
-
-        <h3>Tilbehør</h3>
-        <ul>
-          <li><strong>Net med gummimask</strong> — skåner fiskens slimlage ved genudsætning</li>
-          <li><strong>Målebånd</strong> — 40 cm er grænsen, mål altid</li>
-          <li><strong>Præst</strong> — til hurtig og human aflivning af fisk du tager med hjem</li>
-          <li><strong>Næbtang eller afkrogningsnål</strong> — til sikker afkrogning, særlig ved dybe hug</li>
-          <li><strong>Fisketegn</strong> — husk det digitalt på telefonen, det skal kunne fremvises ved kontrol</li>
-        </ul>
-
-        <h2>Hvad bør du vide om havørredens biologi?</h2>
-        <p>Er du klar til at åbne Pandoras æske af havørredfakta? Om lidt dykker vi ned i den mere "nørdede" del, hvor vi gennemgår alt fra havørredens spisevaner til biologiske finurligheder. Det kan lyde som tør teori, men tro mig — når først du står med stangen i hånden, vil du være glad for at vide, hvordan fisken tænker og lever. God fornøjelse!</p>
-
-        <DidYouKnow>
-          En blank, sølvfarvet havørred er en <em>fødesøgende</em> fisk i god kondition — den må gerne tages med hjem. Men under gydning skifter den farve fra sølvblank til en <strong>brunlig, plettet "farvet" nuance</strong> og må <strong>ikke</strong> hjemtages i fredningsperioden 16. november – 15. januar. Husk at tjekke fiskens kondition og farve, før du beslutter dig.
-        </DidYouKnow>
-
-        <h3>Havørredens fødeemner</h3>
-        <p>Havørreden er en rigtig jæger, og den spiser derfor alt hvad den kan komme i nærheden af. Dens form og kraftige hale gør at den kan fange selv de hurtigste byttedyr i havet. Hvad havørreden spiser afhænger dog også af dens vægt, de helst store ørreder foretrækker større byttedyr som sild.</p>
-
-        <p>Kort sagt, spiser havørreden alt hvad havet og fjorden kan tilbyde. <strong>Tanglopper, kutlinger, hundestejler, rejer, børsteorm, tobiser, sild og andre småfisk</strong> er alle en del af havørredens fødeemner. Dette er vigtig viden når man vil ud og fange en havørred. Man skal derfor vælge agn som ligner et af havørredens bytter for at have størst mulig chance for at fange en havørred. Især i efteråret er dette vigtigt da havørrederne begynder at blive mere kræsne jo tættere de kommer på tidspunktet hvor de skal op og gyde. I åen spiser de nemlig ikke!</p>
-
-        <p>Når jeg selv er ude og fiske, går jeg typisk et par skridt ud i vandet og venter stille. Efter et par minutter vil de vrimle med smådyr og småfisk. På den måde kan man se hvilke byttedyr der er på den plads du står på, og så kan der vælges agn ud for det.</p>
-
-        <p>Er der ingen småfisk og smådyr som viser sig efter et par minutter, så kan det tyde på at der ikke er nok bytte til havørreden og man kan overveje om man skal finde en anden plads, men det er ikke altid tilfældet! Der kan findes fisk uden for dit syn som tobis og andre større fisk, derfor har det også vigtigt at kende den plads man fisker på!</p>
-
-        <ul class="food-grid" aria-label="Havørredens vigtigste fødeemner">
-          {foodItems.map((item) => (
-            <li class="food-card">
-              <img src={item.image} alt={item.alt} loading="lazy" width="600" height="450" />
-              <span class="food-overlay"></span>
-              <span class="food-name">{item.name}</span>
-            </li>
-          ))}
-        </ul>
+        <h2 id="foedeemner">Hvad spiser havørreden?</h2>
+        <p>Den æder det, der er flest af: tanglopper, rejer, kutlinger, børsteorm og småfisk. De helt store går efter sild. Jeg stiller mig ofte stille i vandet et par minutter og ser, hvad der svømmer omkring mig. Så ved jeg, hvad agnet skal ligne.</p>
 
         <div class="prey-table-wrap" role="region" aria-label="Oversigt over havørredens byttedyr">
           <table class="prey-table">
@@ -553,30 +554,12 @@ const about = [
             </tbody>
           </table>
         </div>
-        <p class="prey-note"><em>Bemærk: Tabellen angiver primære sæsoner, men mange byttedyr er tilgængelige i større eller mindre grad året rundt.</em></p>
 
-        <h2>Hvordan påvirker vandtemperatur og salinitet havørreden?</h2>
-        <p>Havørred er et fascinerende eksempel på en fiskeart, der kræver særlige miljøforhold for at trives bedst. Disse vilkår inkluderer saltbalancen i vandet og vandtemperaturen, som begge kan have betydelige indflydelse på havørredens adfærd og, for vigtigt for os fiskere, deres lyst til at bide!</p>
-
-        <p>Havørred, som er en vandrende art, foretager en livscyklus, der involverer både fersk- og saltvand. Når havørreden er på smolt-stadiet, migrerer de til havet, hvor de lever det meste af deres voksne liv. Denne vandring mellem fersk- og saltvand indebærer en stor tilpasning i fiskens krop, herunder ændringer i deres gællefunktion og nyre, for at håndtere forskellige niveauer af salt i vandet. En passende saltbalance er afgørende for at sikre, at havørreden kan opretholde den korrekte vand- og saltbalance i deres kroppe.</p>
-
-        <p>Vandtemperaturen er en anden vigtig faktor, der påvirker havørredens aktivitet. Generelt foretrækker havørred køligere vandtemperaturer, da højere temperaturer kan forårsage stress og forstyrre deres stofskifte. I vintertemperaturer går de ofte i en tilstand af nedsat aktivitet eller dvale. Om sommeren, hvis vandtemperaturen stiger for højt, kan det være dødeligt for havørreden, derfor søger den ud på dybere og koldere vand, og den kommer kun periodisk ind på lavere og varmere vand for at jage, typisk om natten, men også om dagen kan man finde dem tæt ved kysten.</p>
-
-        <p>Havørreden er vekselvarmt, hvilket betyder at dens kropstemperatur justeres efter vandtemperaturen, den befinder sig i. Havørreden bruger en del energi på at opretholde en ideel saltbalance i kroppen, derfor vil den helst ikke have for koldt og saltholdigt vand. Derfor søger de typisk hen i mindre saltholdigt vand i de koldeste måneder, eksempelvis fjordene. Den ideelle vandtemperatur er nok mellem 4–20 grader, vil jeg mene, men her findes der forskellige holdninger.</p>
-
-        <StatHighlight
-          icon="thermometer"
-          value="8–13 °C"
-          caption="Vandtemperatur hvor havørreden er mest aktiv og bidvillig — kerneområdet for forårs- og efterårsfiskeriet."
-        />
-
-        <figure class="full-bleed">
-          <img src="/images/Hero_pynt.jpg" alt="Pynt der stikker ud i havet — strømfald hvor havørreden samler sig" width="1920" height="656" loading="lazy" />
-          <figcaption>En pynt skaber strømfald og samler føden — den slags terræn hvor havørreden gerne står og venter.</figcaption>
-        </figure>
+        <h2>Hvad betyder vandets temperatur?</h2>
+        <p>Havørreden er mest aktiv, når vandet er 8-13 grader. Bliver det varmere om sommeren, trækker den ud på dybere vand om dagen og kommer ind om natten. I koldt vand er den langsommere, og mange søger ind i fjordene, hvor der er mindre salt i vandet. Guiden til <a href="/guide-til-fisk/havorredfiskeri/havorredfiskeri-vinter/">vinterfiskeri</a> handler om netop det.</p>
 
         <h2>Hvordan opfører havørreden sig året rundt?</h2>
-        <p>Når man skal fange en havørred, er der nogle ting man skal holde øje med og årstiderne er nok den vigtiste brik i spillet. Afhængigt af årstiden, opfører havørreden sig anderledes. Derfor er det også vigtigt at kunne forstå havørreden, samt dens mønstre året rundt. Vil havørreden ikke bide, så se i <a href="/saesonguide/">sæsonguiden</a>, hvilke andre fisk der er i sæson.</p>
+        <p>Vil havørreden ikke bide, så se i <a href="/saesonguide/">sæsonguiden</a>, hvilke andre fisk der er i sæson.</p>
 
         <div class="ss-carousel" data-current-index={currentSeasonIndex}>
           <div class="ss-stage">
@@ -714,486 +697,42 @@ const about = [
           })();
         </script>
 
-        <GuideLink
-          href="/guide-til-fisk/havorredfiskeri/natfiskeri-efter-havorred/"
-          title="Kan man fange havørred om natten? Læs den fulde natfiskeri-guide"
-          desc="Sommerens største fisk tages ofte efter mørkets frembrud — sådan gør du."
-        />
+        <h2>Hvordan ser du forskel på havørred og laks?</h2>
+        <p>Se på pletterne. Havørreden har mørke pletter på hele siden, også under sidelinjen. Laksen har næsten kun pletter over den. Laksens hale er mere indbuet, og kroppen er slankere. Fanger du en stor, blank fisk på en almindelig dansk kyst, er det næsten altid en havørred.</p>
 
-        <section class="year-bands" aria-labelledby="yb-heading">
-          <header class="yb-header">
-            <span class="yb-eyebrow">Måned for måned</span>
-            <h3 id="yb-heading" class="yb-title">Hvornår vil du fiske havørred?</h3>
-            <p class="yb-lead">Vælg en måned for at læse den fulde guide. Hvert kvartal har sin egen rytme — fra vinterens overspringere over forårets tobis-træk og sommerens magiske natfiskeri til efterårets store gydefisk.</p>
-          </header>
-
-          <div class="yb-band yb-vinter">
-            <div class="yb-head">
-              <span class="yb-season">Vinter</span>
-              <span class="yb-months">Dec – Feb</span>
-            </div>
-            <ul class="yb-grid" role="list">
-              <li class="yb-tile yb-tile--guide">
-                <a href="/guide-til-fisk/havorredfiskeri/havorredfiskeri-vinter/">
-                  <span class="yb-num">✦</span>
-                  <span class="yb-name">Vinterguide</span>
-                  <span class="yb-hook">Strategien for hele sæsonen</span>
-                </a>
-              </li>
-              <li class="yb-tile">
-                <a href="/guide-til-fisk/havorredfiskeri/havorredfiskeri-december/">
-                  <span class="yb-num">12</span>
-                  <span class="yb-name">December</span>
-                  <span class="yb-hook">Vinterkulden begynder</span>
-                </a>
-              </li>
-              <li class="yb-tile">
-                <a href="/guide-til-fisk/havorredfiskeri/havorredfiskeri-januar/">
-                  <span class="yb-num">01</span>
-                  <span class="yb-name">Januar</span>
-                  <span class="yb-hook">Overspringere i fjorde</span>
-                </a>
-              </li>
-              <li class="yb-tile">
-                <a href="/guide-til-fisk/havorredfiskeri/havorredfiskeri-februar/">
-                  <span class="yb-num">02</span>
-                  <span class="yb-name">Februar</span>
-                  <span class="yb-hook">Vinterens sidste måned</span>
-                </a>
-              </li>
-            </ul>
-          </div>
-
-          <div class="yb-band yb-foraar">
-            <div class="yb-head">
-              <span class="yb-season">Forår</span>
-              <span class="yb-months">Mar – Maj</span>
-            </div>
-            <ul class="yb-grid" role="list">
-              <li class="yb-tile">
-                <a href="/guide-til-fisk/havorredfiskeri/havorredfiskeri-marts/">
-                  <span class="yb-num">03</span>
-                  <span class="yb-name">Marts</span>
-                  <span class="yb-hook">Forårets første hug</span>
-                </a>
-              </li>
-              <li class="yb-tile">
-                <a href="/guide-til-fisk/havorredfiskeri/havorredfiskeri-april/">
-                  <span class="yb-num">04</span>
-                  <span class="yb-name">April</span>
-                  <span class="yb-hook">Tobis-trækket starter</span>
-                </a>
-              </li>
-              <li class="yb-tile">
-                <a href="/guide-til-fisk/havorredfiskeri/havorredfiskeri-maj/">
-                  <span class="yb-num">05</span>
-                  <span class="yb-name">Maj</span>
-                  <span class="yb-hook">Sølvkystens topmåned</span>
-                </a>
-              </li>
-            </ul>
-          </div>
-
-          <div class="yb-band yb-sommer">
-            <div class="yb-head">
-              <span class="yb-season">Sommer</span>
-              <span class="yb-months">Jun – Aug</span>
-            </div>
-            <ul class="yb-grid" role="list">
-              <li class="yb-tile">
-                <a href="/guide-til-fisk/havorredfiskeri/havorredfiskeri-juni/">
-                  <span class="yb-num">06</span>
-                  <span class="yb-name">Juni</span>
-                  <span class="yb-hook">Overgang til sommer</span>
-                </a>
-              </li>
-              <li class="yb-tile">
-                <a href="/guide-til-fisk/havorredfiskeri/havorredfiskeri-juli/">
-                  <span class="yb-num">07</span>
-                  <span class="yb-name">Juli</span>
-                  <span class="yb-hook">Natfiskeriets måned</span>
-                </a>
-              </li>
-              <li class="yb-tile">
-                <a href="/guide-til-fisk/havorredfiskeri/havorredfiskeri-august/">
-                  <span class="yb-num">08</span>
-                  <span class="yb-name">August</span>
-                  <span class="yb-hook">Sommerens sidste nætter</span>
-                </a>
-              </li>
-            </ul>
-          </div>
-
-          <div class="yb-band yb-efteraar">
-            <div class="yb-head">
-              <span class="yb-season">Efterår</span>
-              <span class="yb-months">Sep – Nov</span>
-            </div>
-            <ul class="yb-grid" role="list">
-              <li class="yb-tile">
-                <a href="/guide-til-fisk/havorredfiskeri/havorredfiskeri-september/">
-                  <span class="yb-num">09</span>
-                  <span class="yb-name">September</span>
-                  <span class="yb-hook">Sølvjagten vågner igen</span>
-                </a>
-              </li>
-              <li class="yb-tile">
-                <a href="/guide-til-fisk/havorredfiskeri/havorredfiskeri-oktober/">
-                  <span class="yb-num">10</span>
-                  <span class="yb-name">Oktober</span>
-                  <span class="yb-hook">Højsæson — store fisk</span>
-                </a>
-              </li>
-              <li class="yb-tile">
-                <a href="/guide-til-fisk/havorredfiskeri/havorredfiskeri-november/">
-                  <span class="yb-num">11</span>
-                  <span class="yb-name">November</span>
-                  <span class="yb-hook">Sæsonens stille kapitel</span>
-                </a>
-              </li>
-            </ul>
-          </div>
-        </section>
-
-        <div class="agn-finder" id="agn-finder">
-          <div class="af-top">
-            <span class="af-eyebrow">Sæson-vælger</span>
-            <h3 class="af-title">Hvad skal du kaste — efter sæson?</h3>
-          </div>
-
-          <div class="af-tabs" role="tablist" aria-label="Vælg sæson">
-            {agnFinderItems.map((f, i) => (
-              <button type="button" class={`af-tab ${i === 0 ? 'is-active' : ''}`} data-key={f.key} role="tab" aria-selected={i === 0 ? 'true' : 'false'}>{f.label}</button>
-            ))}
-          </div>
-
-          <div class="af-specs" id="af-specs">
-            <div class="af-spec"><span class="af-spec-label">Agn</span><span class="af-spec-value" id="af-bait">{agnFinderItems[0].bait}</span></div>
-            <div class="af-spec"><span class="af-spec-label">Farve</span><span class="af-spec-value" id="af-color">{agnFinderItems[0].color}</span></div>
-            <div class="af-spec"><span class="af-spec-label">Bedste tid</span><span class="af-spec-value" id="af-time">{agnFinderItems[0].time}</span></div>
-            <div class="af-spec"><span class="af-spec-label">Teknik</span><span class="af-spec-value" id="af-technique">{agnFinderItems[0].technique}</span></div>
-          </div>
-
-          <p class="af-note" id="af-note">{agnFinderItems[0].note}</p>
-
-          <div class="af-products">
-            {agnFinderItems.map((f, i) => (
-              <article class={`af-product ${i === 0 ? 'is-active' : ''}`} data-key={f.key}>
-                <a class="af-prod-img" href={f.product.url} target="_blank" rel="sponsored noopener" tabindex="-1" aria-hidden="true">
-                  <img src={f.product.image} alt={f.product.name} loading="lazy" width="120" height="120" />
-                </a>
-                <div class="af-prod-body">
-                  <span class="af-prod-badge">{f.badge}</span>
-                  <p class="af-prod-brand">{f.product.brand}</p>
-                  <h4 class="af-prod-name"><a href={f.product.url} target="_blank" rel="sponsored noopener">{f.product.name}</a></h4>
-                  <div class="af-prod-buy">
-                    <span class="af-prod-price">{formatPrice(f.product.price)} <span class="af-prod-cur">kr</span></span>
-                    <a class="af-prod-cta" href={f.product.url} target="_blank" rel="sponsored noopener">
-                      <span>Se hos Fiskegrej</span>
-                      <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" /></svg>
-                    </a>
-                  </div>
-                </div>
-              </article>
-            ))}
-          </div>
-        </div>
-
-        <script define:vars={{ agnData: agnFinder }}>
-          (function () {
-            const root = document.getElementById('agn-finder');
-            if (!root) return;
-
-            const byKey = {};
-            agnData.forEach((f) => { byKey[f.key] = f; });
-
-            const els = {
-              bait: document.getElementById('af-bait'),
-              color: document.getElementById('af-color'),
-              time: document.getElementById('af-time'),
-              technique: document.getElementById('af-technique'),
-              note: document.getElementById('af-note'),
-            };
-            const specs = document.getElementById('af-specs');
-            const tabs = root.querySelectorAll('.af-tab');
-            const products = root.querySelectorAll('.af-product');
-
-            tabs.forEach(function (btn) {
-              btn.addEventListener('click', function () {
-                const key = btn.getAttribute('data-key');
-                const d = byKey[key];
-                if (!d) return;
-
-                tabs.forEach((b) => { b.classList.remove('is-active'); b.setAttribute('aria-selected', 'false'); });
-                btn.classList.add('is-active');
-                btn.setAttribute('aria-selected', 'true');
-
-                els.bait.textContent = d.bait;
-                els.color.textContent = d.color;
-                els.time.textContent = d.time;
-                els.technique.textContent = d.technique;
-                els.note.textContent = d.note;
-
-                products.forEach((p) => p.classList.toggle('is-active', p.getAttribute('data-key') === key));
-
-                specs.classList.remove('af-flash');
-                void specs.offsetWidth;
-                specs.classList.add('af-flash');
-              });
-            });
-          })();
-        </script>
-
-        <GuideLink
-          href="/guide-til-fisk/havorredfiskeri/havorredfiskeri-vinter/"
-          title="Læs den fulde guide til havørredfiskeri om vinteren"
-          desc="Provokation frem for føde — sådan fanger du havørred, når vandet er koldt."
-        />
-
-        <h2>Hvilke typer havørred findes der ved kysten?</h2>
-        <p>Havørreden ved kysten findes i flere varianter, som hver især har deres egne kendetegn og navne, alt efter deres størrelse, kondition og hvor de er i deres livscyklus. Det er vigtigt at kende forskel på disse typer, da det har stor betydning for fiskeriet og fiskens tilstand. Her er en gennemgang af de forskellige typer havørred, man kan støde på ved de danske kyster:</p>
-
-        <StatHighlight
-          icon="ruler"
-          value="40 cm"
-          caption="Lovpligtigt mindstemål for havørred i danske farvande. Alt under måles og genudsættes skånsomt."
-        />
-
-        <figure class="art-figure art-figure--banner">
-          <img src="/images/havoerred_fin.jpg" alt="Nærbillede af en blank havørred med sølvskinnende skæl og intakt halefinne" width="1640" height="300" loading="lazy" />
-          <figcaption>Sølvblanke skæl og en intakt halefinne — kendetegn for en blank fisk i god kondition.</figcaption>
-        </figure>
-
+        <h2>Hvilke regler gælder for havørred?</h2>
         <ul>
-          <li><strong>Fjordørreder:</strong> Fjordørreder er havørreder, der lever det meste af deres liv i fjorde i stedet for at trække langt ud i det åbne hav. Disse fisk kan ofte være mindre end de havørreder, der lever langs de åbne kyster, men de kan stadig opnå en god størrelse. Fjordørreder har tilpasset sig livet i det mere brakvandede miljø og kan være mere gyldne i farven. De findes ofte i fjorde året rundt, da de ikke foretager de store vandringer som andre havørreder.</li>
-          <li><strong>Grønlændere:</strong> Grønlændere er unge havørreder, der netop har forladt ferskvandet og nu lever ved kysten i havet. De er typisk mellem 30 og 40 cm lange og har en blank, sølvskinnende farve. Da de stadig er unge og i vækst, jagter de aktivt småfisk, rejer og børsteorm ved kysten. Grønlændere er ofte i god kondition og et populært mål for fiskere.</li>
-          <li><strong>Gydefisk:</strong> Gydefisk er havørreder, der er klar til at gyde og derfor søger op i åer og bække fra kysten. I denne periode skifter de farve fra blank til en mere brunlig eller gylden nuance, og deres hud bliver tykkere og ruere. De fokuserer al deres energi på gydningen, hvilket betyder, at de ofte stopper med at spise. Gydefisk kan være udfordrende at fange, og de er typisk ikke i god kondition til at blive spist.</li>
-          <li><strong>Nedfaldsfisk:</strong> Efter gydningen vender havørrederne tilbage til kysten som nedfaldsfisk. De er ofte udmagrede og svage, da de har brugt meget energi på gydeprocessen. Nedfaldsfisk kan kendes på deres slanke krop og mørkere farve. Selvom de kan være aktive ved kysten, bør de genudsættes, da de ikke er i optimal stand og har brug for tid til at genvinde deres styrke.</li>
-          <li><strong>Overspringere:</strong> Overspringere er havørreder, der vælger at springe årets gydning over. I stedet for at trække op i ferskvand bliver de ved kysten og fortsætter med at jage. De er typisk i rigtig god kondition og har et blankt, sølvskinnende udseende, hvilket gør dem til et attraktivt mål for fiskere. Overspringere er som regel større fisk, da de har haft længere tid til at vokse uden afbrydelse til gydning.</li>
-          <li><strong>Sildeædere:</strong> Når havørreden når en vis størrelse, begynder den at jage større byttedyr som sild og andre småfisk. Disse fisk kaldes ofte sildeædere. Sildeædere er normalt store og kraftige havørreder, som kan være over 50 cm lange. Deres jagt på større bytte giver dem ekstra energi til at vokse hurtigt, hvilket også gør dem stærkere og mere udfordrende at fange. Sildeædere findes ofte ved kysten, hvor der er masser af småfisk at jage.</li>
-          <li><strong>Smolt:</strong> Smolt er ungfisk, der netop har gennemgået smoltifikationen, en proces, hvor de tilpasser sig overgangen fra ferskvand til saltvand. De er typisk mellem 12 og 20 cm lange og har en sølvfarvet dragt, der hjælper dem med at overleve i det nye miljø. Smolt opholder sig ofte tæt ved kysten, hvor de langsomt vænner sig til livet i havet.</li>
-          <li><strong>Undermålere:</strong> Undermålere er havørreder, der er mindre end det lovpligtige mindstemål på 40 cm. Fisk under denne størrelse skal altid genudsættes for at sikre, at de har en chance for at vokse sig store nok til at kunne gyde og sikre fremtidige generationer. Det er vigtigt at genkende undermålere og håndtere dem skånsomt, så de kan blive en del af den fremtidige havørredbestand.</li>
+          <li><strong>Mindstemål:</strong> 40 cm de fleste steder, 45 cm i Odense Fjord.</li>
+          <li><strong>Fredning på kysten:</strong> Fra 16. november til 15. januar må du kun tage helt blanke fisk med løse skæl med hjem. Farvede fisk skal straks sættes ud.</li>
+          <li><strong>Længere fredning:</strong> Blandt andet ved Bornholm, i Randers Fjord, i Vadehavet og i ferskvand.</li>
+          <li><strong>Fredningsbælter:</strong> Ved mange åudløb er fiskeri forbudt, nogle steder hele året.</li>
         </ul>
+        <p>Slå din egen plads og dato op i værktøjet til <a href="/fiskeguide/mindstemaal-og-fredningstider/?art=havoerred">mindstemål og fredningstider</a>. Hvorfor fisken er fredet, kan du læse i artiklen om <a href="/blog/fredning-af-havorred/">fredning af havørred</a>.</p>
 
-        <p>Disse forskellige typer havørreder viser den store variation, man kan opleve ved kystfiskeri, og kendskab til dem kan hjælpe fiskere med at forstå fiskens adfærd og vælge de rette strategier.</p>
-        <p>Er du i tvivl om, hvad du må tage med hjem, så brug mit værktøj til <a href="/fiskeguide/mindstemaal-og-fredningstider/?art=havoerred">mindstemål og fredningstider</a>. Det viser reglerne for den dato og det farvand, du fisker i.</p>
-
-        <h2>Hvad er forskellen på havørred og laks?</h2>
-        <p>Havørred og laks forveksles ofte, fordi begge er sølvblanke, sultne rovfisk, der vandrer mellem hav og ferskvand. Men de er to forskellige arter, og der er nogle klare kendetegn, du kan bruge til at skille dem fra hinanden ved vandkanten.</p>
-        <ul>
-          <li><strong>Prikker:</strong> Havørred har mørke pletter spredt over hele kroppen, også under sidelinjen. Laks har typisk kun pletter over sidelinjen og på gællelåget, og de sidder mere sparsomt.</li>
-          <li><strong>Halens facon:</strong> Havørredens halefinne er stort set lige afskåret eller let indbuet. Laksens hale er mere tydeligt indbuet ("v-formet").</li>
-          <li><strong>Krop og hoved:</strong> Havørreden har typisk en dybere, mere robust krop, mens laksen er slankere og mere strømlinet, med et spidsere hoved.</li>
-          <li><strong>Størrelse i danske vande:</strong> Vild laks er sjælden i Danmark og fanges primært i enkelte vestjyske åer (fx Skjern Å) — møder du en stor, blank fisk ved den almindelige kyst, er det langt oftest en havørred.</li>
-        </ul>
-        <p>I tvivlstilfælde er pletmønstret under sidelinjen det mest pålidelige kendetegn: har fisken pletter hele vejen ned, er det en havørred.</p>
-
-        <h2>Hvad er reglerne for havørredfiskeri i Danmark?</h2>
-        <p>Det lyder kedeligt, men det er vigtigt — og det er ikke svært at lære. Her er de regler jeg altid har i baghovedet, inden jeg tager til en ny plads.</p>
-
-        <h3>Generelle regler (gælder hele Danmark)</h3>
-        <ul>
-          <li><strong>Mindstemål:</strong> 40 cm — alt under genudsættes skånsomt</li>
-          <li><strong>Fredningsperiode:</strong> 16. november – 15. januar for gydende (farvede) fisk — <a href="/blog/fredning-af-havorred/">læs hvorfor, og hvad du gør, hvis du fanger en farvet fisk</a></li>
-          <li><strong>Farvede fisk skal altid genudsættes</strong> — uanset årstid og uanset størrelse</li>
-          <li><strong>Fisketegn:</strong> Kræves for alle mellem 18 og 67 år (købes på fisketegn.dk)</li>
-          <li><strong>Fredningsbælter:</strong> 500 m-zoner ved mange åudløb — tjek altid inden du fisker et nyt sted</li>
-        </ul>
-
-        <h3>Regionale undtagelser — husk disse</h3>
-        <ul>
-          <li><strong>Odense Fjord:</strong> Mindstemål er <em>45 cm</em> (ikke 40 cm som resten af landet)</li>
-          <li><strong>Bornholm:</strong> Fredning fra <em>16. september til 28. februar</em> — og max 3 fisk pr. dag hele året</li>
-          <li><strong>Randers Fjord:</strong> Fredning forlænget til <em>1. marts</em>, og nedgående fisk (nedfaldsfisk) er altid totalfredede her</li>
-        </ul>
-
-        <h3>Fredningsbælternes farvekoder</h3>
-        <p>Når du kigger på kort over fredningsbælter hos <a href="https://www.fiskepleje.dk/" target="_blank" rel="noopener">Fiskepleje.dk</a> eller <a href="https://fiskeristyrelsen.dk/" target="_blank" rel="noopener">Fiskeristyrelsen</a>, bruges disse farver:</p>
-        <ul>
-          <li><strong>Rød zone:</strong> Helårsfredning — fiskeri forbudt året rundt</li>
-          <li><strong>Blå zone:</strong> Halvårsfredning — forbudt i en del af året (varierer)</li>
-          <li><strong>Gul zone:</strong> Særlig fredning — fx særlige krav til genudsætning eller dagskvoter</li>
-        </ul>
-        <p>Jeg tjekker altid Fiskeristyrelsen, inden jeg prøver en ny å-munding eller fjordarm for første gang — det tager 2 minutter og er det værd.</p>
-
-        <h2>FAQ</h2>
-
+        <h2>Spørgsmål og svar</h2>
         <div class="faq-list">
-          <details class="faq-item">
-            <summary><h3>Hvornår er den bedste tid at fiske havørred?</h3></summary>
-            <div class="faq-answer">
-              <p><strong>Forår (marts–maj) og efterår (september–november) er de bedste perioder for havørredfiskeri i Danmark.</strong> Havørreden er mest aktiv ved vandtemperaturer mellem 8–13 grader. Foråret er højsæson, hvor de sultne havørreder trækker ud fra fjordene efter gydning og spiser sig fede i tanglopper, rejer og børsteorme. Især i marts kan du opleve børsteormesværmen — et fantastisk fiskeri! Efteråret byder på større fisk, der æder sig til før vinterens gydning.</p>
-            </div>
-          </details>
-
-          <details class="faq-item">
-            <summary><h3>Hvad er mindstemålet for havørred i Danmark?</h3></summary>
-            <div class="faq-answer">
-              <p><strong>Mindstemålet for havørred er 40 cm i danske farvande.</strong> Havørreden er fredet fra 16. november til 15. januar, hvor farvede havørreder i gydedragt skal genudsættes. Du må kun hjemtage helt blanke fisk med løse skæl i fredningsperioden — løse skæl viser, at fisken ikke er kønsmoden og springer gydningen over. Husk altid at måle din fangst og behandle fisken skånsomt.</p>
-            </div>
-          </details>
-
-          <details class="faq-item">
-            <summary><h3>Hvor er de bedste steder at fiske havørred i Danmark?</h3></summary>
-            <div class="faq-answer">
-              <p><strong>De bedste havørred fiskepladser i Danmark inkluderer:</strong></p>
-              <ul>
-                <li><strong>Limfjorden</strong> (Mors og Thy) — Danmarks bedste havørredfjord med stabil fangst året rundt</li>
-                <li><strong>Fyn</strong> — Kendt som "Havørredens Ø" med spots som Helnæs og Fyns Hoved</li>
-                <li><strong>Djursland</strong> — Sangstrup Klint, Fornæs og Jernhatten er klassikere</li>
-                <li><strong>Bornholm</strong> — Klippekysten med vildfisk og fantastisk fiskeri</li>
-                <li><strong>Isefjorden</strong> — Tæt på København med mange gode vige</li>
-                <li><strong>Mariager Fjord</strong> — "Danmarks smukkeste fjord" med store ørreder</li>
-              </ul>
-              <p>Find steder med blandet bund (sten, tang, sand) hvor havørreden har skjul og kan jage.</p>
-            </div>
-          </details>
-
-          <details class="faq-item">
-            <summary><h3>Hvilket fiskegrej skal jeg bruge til havørredfiskeri?</h3></summary>
-            <div class="faq-answer">
-              <p><strong>Til spinnefiskeri efter havørred skal du bruge:</strong></p>
-              <ul>
-                <li><strong>Stang:</strong> 9–10 fod (270–300 cm) med kastevægt 10–40 gram</li>
-                <li><strong>Hjul:</strong> Størrelse 2500–3000 med god line kapacitet</li>
-                <li><strong>Snøre:</strong> 0,15–0,20 mm braid eller monofilament</li>
-                <li><strong>Forfang:</strong> 0,25–0,30 mm fluorocarbon (usynligt i vandet)</li>
-                <li><strong>Blink:</strong> Stikpillen, Sølvpilen, Sandeel i 12–20 gram</li>
-                <li><strong>Farver:</strong> Naturlige (sølv, hvid) i klart vand / stærke (pink, chartreuse) i uklart vand</li>
-              </ul>
-              <p>Husk waders, vadestøvler og polaroid solbriller for at se fiskene i vandet!</p>
-            </div>
-          </details>
-
-          <details class="faq-item">
-            <summary><h3>Hvilke blink fanger bedst havørred?</h3></summary>
-            <div class="faq-answer">
-              <p><strong>De mest effektive havørred blink er:</strong></p>
-              <p><strong>Til vinterfiskeri:</strong></p>
-              <ul>
-                <li>Stikpillen fra 60Lures (pink/stærke farver)</li>
-                <li>Sandeel i Black &amp; Red UV</li>
-                <li>Gennemløbere 12–18 gram</li>
-              </ul>
-              <p><strong>Til forårsfiskeri:</strong></p>
-              <ul>
-                <li>Sølvpilen i naturlige farver</li>
-                <li>Hansen SD Stripper</li>
-                <li>Kystwoblere som Savage Gear Sandeel</li>
-              </ul>
-              <p><strong>Til sommerfiskeri:</strong></p>
-              <ul>
-                <li>Lette blink 10–12 gram</li>
-                <li>Naturlige farver (sølv, hvid, tobis-imitationer)</li>
-              </ul>
-              <p><strong>Tip:</strong> Brug altid spinstop! Stop din indhaling i 1 sekund — det er ofte her havørreden hugger.</p>
-            </div>
-          </details>
-
-          <details class="faq-item">
-            <summary><h3>Skal jeg have fisketegn for at fiske havørred?</h3></summary>
-            <div class="faq-answer">
-              <p><strong>Ja, du skal have et gyldigt fisketegn hvis du er mellem 18 og 67 år.</strong> Fisketegnet kan købes online på <a href="https://fisketegn.fiskeristyrelsen.dk/fisketegn/common/frontPageShow.jsp" target="_blank" rel="noopener">fisketegn.dk</a> og koster:</p>
-              <ul>
-                <li>Dagkort: 40 kr.</li>
-                <li>Ugekort: 130 kr.</li>
-                <li>Årskort: 185 kr.</li>
-              </ul>
-              <p>Under 18 år og over 67 år kan fiske gratis. Husk at medbringe dit fisketegn på turen — det skal kunne fremvises ved kontrol. Derudover kan der være lokale fredningsbælter og særlige regler enkelte steder.</p>
-            </div>
-          </details>
-
-          <details class="faq-item">
-            <summary><h3>Hvordan fisker jeg havørred i forskellige årstider?</h3></summary>
-            <div class="faq-answer">
-              <p><strong>Forår (marts–maj):</strong> Højsæson! Fisk kystnært med naturlige blink. Søg varieret bund og vær mobil — hvis ikke bid inden 1–2 timer, flyt dig.</p>
-              <p><strong>Sommer (juni–august):</strong> Udfordrende — havørreden søger koldt vand ved åbne kyster. Fisk tidlig morgen/sen aften. Gå dybere eller fisk fra båd.</p>
-              <p><strong>Efterår (september–november):</strong> Topfiskeri! Store fede havørreder æder sig til før gydning. Mørkere farver bliver effektive (brun, rød/sort).</p>
-              <p><strong>Vinter (december–februar):</strong> Grønlændere (overspringere) kan fanges. Fisk dybt i fjorde og beskyttede vige. Brug stærke farver og langsomme indhalinger.</p>
-            </div>
-          </details>
-
-          <details class="faq-item">
-            <summary><h3>Hvad er forskellen på blanke og farvede havørreder?</h3></summary>
-            <div class="faq-answer">
-              <p><strong>Blank havørred:</strong></p>
-              <ul>
-                <li>Sølvskinnende med løse skæl</li>
-                <li>Fed og kraftig krop</li>
-                <li>Har ikke gydt endnu eller er nedgænger</li>
-                <li>"Kystens sølvpokal" — den alle jager!</li>
-              </ul>
-              <p><strong>Farvet havørred (gydedragt):</strong></p>
-              <ul>
-                <li>Gylden til brunlig/kobberfarvet</li>
-                <li>Hanfisk udvikler kæbekrog</li>
-                <li>På vej til eller fra gydning</li>
-                <li>FREDET 16. nov — 15. jan — skal genudsættes!</li>
-              </ul>
-              <p>Nedfaldere (efter gydning) er slanke, mavre med slidte finner — god skik at genudsætte disse også.</p>
-            </div>
-          </details>
-
-          <details class="faq-item">
-            <summary><h3>Må jeg tage havørred med hjem?</h3></summary>
-            <div class="faq-answer">
-              <p><strong>Ja, hvis fisken opfylder kravene:</strong></p>
-              <ul>
-                <li>Minimum 40 cm lang</li>
-                <li>Blank med løse skæl (eller uden for fredning)</li>
-                <li>Ikke i gydedragt (16. nov — 15. jan)</li>
-                <li>Ikke fra fredningsbælte</li>
-                <li>Du har gyldigt fisketegn</li>
-              </ul>
-              <p><strong>Ansvarligt fiskeri:</strong> Mange erfarne fiskere praktiserer catch &amp; release for at bevare bestanden. Især store rogn-fisk (50+ cm) bør genudsættes da de sikrer fremtidige generationer. Tag kun hvad du skal bruge til et måltid — bevare fiskeriet for fremtiden!</p>
-            </div>
-          </details>
-
-          <details class="faq-item">
-            <summary><h3>Hvor mange havørred må man hjemtage om dagen?</h3></summary>
-            <div class="faq-answer">
-              <p><strong>I det meste af Danmark er der ingen generel grænse</strong> for, hvor mange havørreder du må tage med hjem om dagen — kun mindstemål (40 cm) og fredningstider gælder. Den store undtagelse er farvandet omkring <strong>Bornholm og Christiansø</strong>, hvor der er en fast kvote på maksimalt <strong>3 havørreder pr. fisker om dagen</strong> (og maksimalt 3 pr. båd) — fanger du flere, skal de straks genudsættes.</p>
-            </div>
-          </details>
-
-          <details class="faq-item">
-            <summary><h3>Kan man fange havørred med orm?</h3></summary>
-            <div class="faq-answer">
-              <p><strong>Ja</strong> — orm virker fint på havørred, især børsteorm ved kysten under sværmningen i marts, og regnorm i åmundinger. Jeg fisker dog selv næsten altid med kunstig agn (blink, gennemløber eller flue), fordi det giver mig mere kontrol over dybde og præsentation. Bruger du naturlig agn, gælder de samme mindstemål og fredningsregler som ved alt andet havørredfiskeri.</p>
-            </div>
-          </details>
+          {faqs.map((f) => (
+            <details class="faq-item">
+              <summary><h3>{f.question}</h3></summary>
+              <div class="faq-answer">
+                <p set:html={f.answer} />
+              </div>
+            </details>
+          ))}
         </div>
       </article>
 
-      <section class="sub-guides">
-        <div class="sub-eyebrow">Detaljerede havørred-guides</div>
-        <h2 class="sub-title">Dyk dybere ned i havørredfiskeriet</h2>
-        <p class="sub-lead">Fire dedikerede guides til specifikke teknikker og emner inden for havørredfiskeri — fra spinnefiskerens grundkursus til vinterens provokationsfiskeri, de magiske sommernætter og biologien bag fiskens kondition.</p>
+      <section class="sub-guides" aria-labelledby="sub-title">
+        <h2 id="sub-title" class="sub-title">Alle guider til havørred</h2>
         <div class="sub-grid">
-          <a class="sub-card" href="/guide-til-fisk/havorredfiskeri/havorredfiskeri-vinter/">
-            <div class="sub-chip">Sæson</div>
-            <h3>Havørredfiskeri om vinteren</h3>
-            <p>Provokation frem for føde. Sådan finder du fisken, vælger agnet og timer dagen, når vandet er koldt.</p>
-            <span class="sub-cta">Læs guiden →</span>
-          </a>
-          <a class="sub-card" href="/guide-til-fisk/havorredfiskeri/spinnefiskeri-havorred/">
-            <div class="sub-chip">Teknik</div>
-            <h3>Spinnefiskeri efter havørreder</h3>
-            <p>Den nemmeste vej ind i havørredfiskeriet — udstyr, blink, indtag og strategier for at finde fisken ved kysten og fjorden.</p>
-            <span class="sub-cta">Læs guiden →</span>
-          </a>
-          <a class="sub-card" href="/guide-til-fisk/havorredfiskeri/natfiskeri-efter-havorred/">
-            <div class="sub-chip">Sæson</div>
-            <h3>Natfiskeri efter havørreder</h3>
-            <p>Sommerens største fisk tages efter mørkets frembrud. Sådan bruger du hørelsen, vælger pladsen og fanger trofæfiskene i juli og august.</p>
-            <span class="sub-cta">Læs guiden →</span>
-          </a>
-          <a class="sub-card" href="/guide-til-fisk/havorredfiskeri/konditionsfaktor-havorred/">
-            <div class="sub-chip">Biologi</div>
-            <h3>Konditionsfaktor – Havørred</h3>
-            <p>Beregn din havørreds sundhedstilstand med Fultons Formel. Forstå hvad tallet betyder, og hvordan kondition varierer hen over året.</p>
-            <span class="sub-cta">Læs guiden →</span>
-          </a>
+          {guideGroups.map((g) => (
+            <div class="sub-group">
+              <h3>{g.title}</h3>
+              <ul>
+                {g.links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+              </ul>
+            </div>
+          ))}
         </div>
       </section>
 
@@ -1201,48 +740,6 @@ const about = [
 
     </div>
   </section>
-
-  <dialog class="zoom-dialog" id="zoom-dialog" aria-label="Forstørret billede">
-    <button type="button" class="zoom-close" aria-label="Luk">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M18 6L6 18M6 6l12 12" />
-      </svg>
-    </button>
-    <figure class="zoom-figure">
-      <img class="zoom-img" src="" alt="" />
-      <figcaption class="zoom-caption"></figcaption>
-    </figure>
-  </dialog>
-
-  <script is:inline>
-    (() => {
-      const dialog = document.getElementById('zoom-dialog');
-      if (!dialog) return;
-      const dialogImg = dialog.querySelector('.zoom-img');
-      const dialogCap = dialog.querySelector('.zoom-caption');
-      const closeBtn = dialog.querySelector('.zoom-close');
-
-      document.querySelectorAll('.zoom-trigger').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const src = btn.getAttribute('data-src');
-          const caption = btn.getAttribute('data-caption') || '';
-          dialogImg.src = src;
-          dialogImg.alt = caption;
-          dialogCap.textContent = caption;
-          if (typeof dialog.showModal === 'function') {
-            dialog.showModal();
-          } else {
-            dialog.setAttribute('open', '');
-          }
-        });
-      });
-
-      closeBtn.addEventListener('click', () => dialog.close());
-      dialog.addEventListener('click', (e) => {
-        if (e.target === dialog) dialog.close();
-      });
-    })();
-  </script>
 
 </MainLayout>
 
@@ -1346,57 +843,6 @@ const about = [
   @media (max-width: 540px) {
     .figure-pair { grid-template-columns: 1fr; gap: 0.75rem; }
   }
-  .food-grid {
-    list-style: none;
-    padding: 0;
-    margin: 2.25rem 0 1.75rem;
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 0.875rem;
-  }
-  .food-card {
-    position: relative;
-    aspect-ratio: 4 / 3;
-    border-radius: 12px;
-    overflow: hidden;
-    background: #0f172a;
-    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06), 0 8px 18px -12px rgba(15, 23, 42, 0.18);
-  }
-  .food-card img {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
-  }
-  .food-card:hover img {
-    transform: scale(1.06);
-  }
-  .food-overlay {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(to top, rgba(7, 21, 32, 0.78) 0%, rgba(7, 21, 32, 0.35) 38%, rgba(7, 21, 32, 0) 65%);
-    pointer-events: none;
-  }
-  .food-name {
-    position: absolute;
-    left: 0.875rem;
-    right: 0.875rem;
-    bottom: 0.75rem;
-    color: #ffffff;
-    font-size: 1rem;
-    font-weight: 700;
-    letter-spacing: -0.005em;
-    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
-  }
-  @media (max-width: 720px) {
-    .food-grid { grid-template-columns: repeat(2, 1fr); gap: 0.75rem; }
-  }
-  @media (max-width: 420px) {
-    .food-name { font-size: 0.9375rem; }
-  }
-
   /* ─────────────  Sæson-vælger (agn finder)  ───────────── */
   .agn-finder {
     max-width: 760px; margin: 2rem auto 2.75rem;
@@ -1821,6 +1267,7 @@ const about = [
     .prey-table tr {
       display: block;
       width: 100%;
+      box-sizing: border-box;
     }
     .prey-table tr {
       padding: 1rem 1.125rem 1.125rem;
@@ -1828,8 +1275,10 @@ const about = [
     }
     .prey-table th[scope="row"],
     .prey-table td {
+      box-sizing: border-box;
+      white-space: normal;
       display: grid;
-      grid-template-columns: 110px 1fr;
+      grid-template-columns: 110px minmax(0, 1fr);
       gap: 0.75rem;
       padding: 0.3rem 0;
       white-space: normal;
@@ -1863,118 +1312,6 @@ const about = [
     background: #ffffff;
   }
 
-  .zoom-trigger {
-    display: block;
-    width: 100%;
-    padding: 0;
-    margin: 0;
-    border: 0;
-    background: transparent;
-    cursor: zoom-in;
-    position: relative;
-    line-height: 0;
-    border-radius: inherit;
-  }
-  .zoom-trigger img {
-    transition: transform 0.3s ease;
-  }
-  .zoom-trigger:hover img,
-  .zoom-trigger:focus-visible img {
-    transform: scale(1.02);
-  }
-  .zoom-trigger:focus-visible {
-    outline: 3px solid #c47d0a;
-    outline-offset: 3px;
-  }
-
-  .zoom-hint {
-    position: absolute;
-    top: 0.625rem;
-    right: 0.625rem;
-    width: 32px;
-    height: 32px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 999px;
-    background: rgba(13, 74, 94, 0.85);
-    color: #ffffff;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
-    opacity: 0.9;
-    transition: opacity 0.2s ease, transform 0.2s ease;
-  }
-  .zoom-hint svg {
-    width: 16px;
-    height: 16px;
-  }
-  .zoom-trigger:hover .zoom-hint,
-  .zoom-trigger:focus-visible .zoom-hint {
-    opacity: 1;
-    transform: scale(1.08);
-  }
-
-  .zoom-dialog {
-    border: 0;
-    padding: 0;
-    background: transparent;
-    max-width: 95vw;
-    max-height: 95vh;
-    overflow: visible;
-  }
-  .zoom-dialog::backdrop {
-    background: rgba(6, 31, 41, 0.92);
-  }
-  .zoom-figure {
-    margin: 0;
-    background: #ffffff;
-    border-radius: 14px;
-    overflow: hidden;
-    box-shadow: 0 20px 60px -10px rgba(0, 0, 0, 0.5);
-    position: relative;
-  }
-  .zoom-img {
-    display: block;
-    width: 100%;
-    height: auto;
-    max-width: 95vw;
-    max-height: 80vh;
-    object-fit: contain;
-    background: #061f29;
-  }
-  .zoom-caption {
-    padding: 0.75rem 1rem;
-    font-size: 0.875rem;
-    color: #1f2937;
-    text-align: center;
-    font-weight: 600;
-    background: #ffffff;
-  }
-  .zoom-close {
-    position: absolute;
-    top: -14px;
-    right: -14px;
-    width: 40px;
-    height: 40px;
-    border-radius: 999px;
-    border: 0;
-    background: #ffffff;
-    color: #0d4a5e;
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
-    transition: transform 0.18s ease, color 0.15s ease;
-    z-index: 2;
-  }
-  .zoom-close:hover { transform: scale(1.08); color: #c47d0a; }
-  .zoom-close svg { width: 20px; height: 20px; }
-
-  @media (max-width: 540px) {
-    .zoom-close { top: -10px; right: -10px; width: 36px; height: 36px; }
-  }
-
-
   .sub-guides {
     margin: 4rem auto 3rem;
     max-width: 1040px;
@@ -1983,91 +1320,20 @@ const about = [
     border: 1px solid #e2e8f0;
     border-radius: 16px;
   }
-  .sub-eyebrow {
-    font-size: 0.6875rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.16em;
-    color: #c47d0a;
-    margin-bottom: 0.5rem;
-  }
   .sub-title {
-    font-size: clamp(1.5rem, 3.4vw, 2rem);
-    font-weight: 700;
-    color: #0d4a5e;
-    letter-spacing: -0.02em;
-    margin: 0 0 0.625rem;
+    font-size: 1.625rem; font-weight: 700; color: #111827;
+    letter-spacing: -0.02em; line-height: 1.25; margin-bottom: 1.25rem;
   }
-  .sub-lead {
-    color: #475569;
-    font-size: 1rem;
-    line-height: 1.7;
-    margin: 0 0 1.75rem;
-    max-width: 680px;
+  .sub-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5rem; }
+  .sub-group h3 { font-size: 1rem; font-weight: 700; color: #111827; margin-bottom: 0.5rem; }
+  .sub-group ul { list-style: none; margin: 0; padding: 0; }
+  .sub-group a {
+    display: block; padding: 0.45rem 0; font-size: 0.9375rem; line-height: 1.4;
+    color: #0d4a5e; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px;
   }
-  .sub-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 1rem;
-  }
-  .sub-card {
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-    padding: 1.25rem 1.25rem 1.125rem;
-    background: #ffffff;
-    border: 1px solid #e2e8f0;
-    border-radius: 12px;
-    text-decoration: none;
-    color: inherit;
-    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
-  }
-  .sub-card:hover {
-    transform: translateY(-3px);
-    border-color: #0d4a5e;
-    box-shadow: 0 14px 28px -18px rgba(13, 74, 94, 0.35);
-  }
-  .sub-chip {
-    align-self: flex-start;
-    font-size: 0.6875rem;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    color: #0d4a5e;
-    background: #ecfeff;
-    padding: 0.25rem 0.625rem;
-    border-radius: 999px;
-    margin-bottom: 0.25rem;
-  }
-  .sub-card h3 {
-    font-size: 1.0625rem;
-    font-weight: 700;
-    color: #111827;
-    line-height: 1.3;
-    margin: 0;
-    letter-spacing: -0.01em;
-  }
-  .sub-card p {
-    font-size: 0.875rem;
-    color: #4b5563;
-    line-height: 1.6;
-    margin: 0;
-    flex-grow: 1;
-  }
-  .sub-cta {
-    font-size: 0.8125rem;
-    font-weight: 600;
-    color: #c47d0a;
-    margin-top: 0.5rem;
-  }
-  .sub-card:hover .sub-cta { color: #0d4a5e; }
-  @media (max-width: 920px) {
-    .sub-grid { grid-template-columns: repeat(2, 1fr); }
-  }
-  @media (max-width: 760px) {
-    .sub-grid { grid-template-columns: 1fr; }
-    .sub-guides { padding: 2rem 1.25rem; }
-  }
+  .sub-group a:hover { color: #c47d0a; }
+  @media (max-width: 860px) { .sub-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 480px) { .sub-grid { grid-template-columns: 1fr; gap: 1.25rem; } }
 
   /* ─────────────────────────────────────────────────────────────
      Year bands — 4 stacked seasonal sections, each with a colored
@@ -2156,8 +1422,9 @@ const about = [
     padding: 0;
     margin: 0;
   }
-  .yb-tile {
+  .article ul li.yb-tile {
     list-style: none;
+    margin-bottom: 0;
     border-right: 1px solid #f1f5f9;
   }
   .yb-tile:last-child { border-right: 0; }
